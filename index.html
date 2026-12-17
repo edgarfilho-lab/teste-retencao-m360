@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de retenção M360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0d3242);--mut:light-dark(#3d5a66,#9fc3d0);--line:light-dark(#b9dbe6,#1d4a5c);--pink:#ff2e7e;--pinkt:light-dark(#c4145a,#ff6b9d);--ok:light-dark(#0b7a55,#4fd1a0);--mid:light-dark(#9a5b00,#f0b54a);--bad:light-dark(#c41f5a,#ff6b9d);--cli:light-dark(#ffffff,#123d4f);--me:light-dark(#cdf3d8,#14513a);--chat:light-dark(#eef7fa,#0a2c3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:10px 22px;border-radius:10px;border:0;background:var(--pink);color:#fff;font-weight:600;font-size:16px}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+header.top b{font-family:"Space Grotesk";font-weight:700}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tab{min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+</style>
+<header class="top"><div class="wrap"><b>Mídias 360</b><span class="mut">Teste de retenção</span>
+</div>
+<div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{padding:28px 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:18px;max-width:58ch;margin:16px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{background:var(--card);padding:16px}
+.nums b{display:block;font-family:"Space Grotesk";font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.1}
+.nums span{font-size:13px;color:var(--mut);display:block;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border-top:3px solid var(--ink);padding-top:10px}
+.how h3{font-size:18px;margin-bottom:4px}
+.how p{margin:0;font-size:15px;color:var(--mut)}
+.src{font-size:13px;color:var(--mut)}
+.chat{background:var(--chat);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.chat .who{font-size:13px;color:var(--mut);margin-bottom:4px}
+.bub{max-width:88%;padding:9px 13px;border-radius:12px;font-size:15px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bub.c{background:var(--cli);align-self:flex-start;border-top-left-radius:4px}
+.bub.m{background:var(--me);align-self:flex-end;border-top-right-radius:4px}
+.bub.hl{outline:2.5px solid var(--pink)}
+.flag{align-self:flex-end;font-size:13px;font-weight:600;color:var(--pinkt)}
+.note{align-self:center;font-size:13px;color:var(--mut);text-align:center;padding:2px 10px}
+</style>
+<main><div class="wrap">
+
+<section id="vIntro" hidden>
+<div class="hero">
+<div>
+<h1>O cliente se ganha na segunda resposta</h1>
+<p class="lead">Quase todo cliente que pede cancelamento insiste pelo menos uma vez. É nessa hora que a conversa se decide. Este teste tem 26 perguntas e leva cerca de 20 minutos. Depois de cada resposta você vê por que cada opção é melhor ou pior.</p>
+<label for="nome" style="display:block;font-weight:600;margin:20px 0 6px">Seu nome</label><input id="nome" autocomplete="name" placeholder="Nome e sobrenome" style="font:inherit;font-size:16px;min-height:44px;width:100%;max-width:360px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"><p id="who" class="mut" style="margin:8px 0 0;font-size:14px">Seu resultado vai para o Edgar com o seu nome.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="go">Começar o teste</button><button class="btn sec" id="resume" hidden>Continuar de onde parei</button></div>
+</div>
+<div class="chat" aria-label="Exemplo de conversa">
+<div class="who">Conversa real, sem nomes</div>
+<div class="bub c">Sim, eu queria cancelar nosso Mídias 360 por um período</div>
+<div class="bub m">Qual a razão para o cancelamento? Final de ano?</div>
+<div class="bub c">Isso</div>
+<div class="bub m">As campanhas estão programadas para reduzir o investimento. E vamos turbinar em janeiro, que é o período com mais buscas no Google.</div>
+<div class="bub c">Mesmo sabendo disso, eu prefiro cancelar para revermos no ano que vem</div>
+<div class="bub m hl">Tá certo, eu vou passar pro time interno</div>
+<div class="flag">Aqui o cliente foi perdido</div>
+</div>
+</div>
+
+<div class="nums">
+<div><b>61</b><span>pedidos de cancelamento em novembro. A média de jan a out é 45 por mês.</span></div>
+<div><b>40%</b><span>dos pedidos foram retidos de jan a out. 6 em cada 10 clientes saíram.</span></div>
+<div><b>R$ 50 mil</b><span>de MRR perdido por mês, em média. Mais de R$ 600 mil em um ano.</span></div>
+<div><b>68%</b><span>dos pedidos têm como motivo "falta de pacientes novos". Em novembro foram 98%.</span></div>
+</div>
+<div class="how">
+<div><h3>Parte 1 · Os números</h3><p>6 perguntas sobre quem pede cancelamento e por quê, com os dados de 2026.</p></div>
+<div><h3>Parte 2 · Na conversa</h3><p>9 clientes simulados. Você escolhe a primeira resposta e depois a resposta quando o cliente insiste.</p></div>
+<div><h3>Parte 3 · Caso real</h3><p>Uma conversa real, sem nomes. Você aponta onde a chance de reter foi perdida.</p></div>
+</div>
+<p class="src">Fonte dos números: planilha "Controle - Churn Mídias360 BR", só médicos individuais, atualizada em 15/12/2026. Os clientes da Parte 2 são fictícios.</p>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.part{font-size:14px;font-weight:600;color:var(--pinkt)}
+.qgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.ficha{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ficha span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.ficha span i{font-style:normal;color:var(--mut);margin-right:6px}
+.ctx{font-size:15px;color:var(--mut);margin:10px 0 0}
+.ask{font-weight:600;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;min-height:44px;display:block;width:100%}
+.opt:not([disabled]):hover{border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt .ex{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.opt .sc{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px;color:#fff}
+.opt.p3{border-color:var(--ok)}.p3 .sc{background:var(--ok)}
+.p2 .sc{background:var(--mid)}.p1 .sc{background:var(--mid)}.p0 .sc{background:var(--bad)}
+.opt.pick{border-width:3px}
+.opt.pick.p0,.opt.pick.p1{border-color:var(--bad)}.opt.pick.p2{border-color:var(--mid)}
+.youpick{font-size:12px;font-weight:700;margin-left:6px}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-left:5px solid var(--pink);font-size:15px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.save{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<section id="vQ" hidden>
+<div class="qhead"><span class="part" id="qPart"></span><span class="mut" id="qNum"></span></div>
+<h2 id="qTitle"></h2>
+<div class="qgrid">
+<div><div class="ficha" id="qFicha"></div><div class="chat" id="qChat"></div><p class="ctx" id="qCtx"></p></div>
+<div><p class="ask" id="qAsk"></p><div class="opts" id="qOpts"></div><div id="qVer"></div>
+<div class="nav"><button class="btn sec" id="back">Voltar</button><button class="btn" id="next" disabled>Próxima</button></div>
+<p class="save" id="saveMsg"></p></div>
+</div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:20px}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Space Grotesk";font-size:clamp(56px,10vw,96px);line-height:1;font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.box h3{margin-bottom:8px}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;background:var(--pink)}
+.row b{text-align:right;font-weight:600}
+ol.guide{margin:8px 0 0;padding-left:22px}ol.guide li{margin:6px 0}
+.trap{border-left:5px solid var(--pink)}
+</style>
+<section id="vEnd" hidden>
+<span class="part">Seu resultado</span>
+<h2 id="eTitle" style="margin-top:6px"></h2>
+<div class="res">
+<div>
+<div class="box"><div class="big" id="ePct"></div><p class="mut" id="eSub" style="margin:8px 0 0"></p>
+<div class="rows" id="eParts"></div></div>
+<div class="box trap" style="margin-top:16px" id="eTrap"></div>
+</div>
+<div>
+<div class="box"><h3>Guia de bolso</h3>
+<p style="margin:0">Uma boa resposta a um pedido de cancelamento tem 4 partes:</p>
+<ol class="guide">
+<li><b>Acolher.</b> Mostre que ouviu. Sem discutir e sem culpar ninguém.</li>
+<li><b>Perguntar.</b> Descubra o motivo real com uma pergunta aberta. Não sugira a resposta.</li>
+<li><b>Mostrar o que está em jogo.</b> Use os números do cliente: agendamentos, visitas ao perfil, custo por paciente, histórico da campanha.</li>
+<li><b>Propor um próximo passo.</b> Uma alternativa concreta, com data e hora.</li>
+</ol>
+<p style="margin:12px 0 0"><b>Quando o cliente insiste:</b> não aceite na hora e não pressione. Diga que a decisão é dele, mostre o que ele perde e ofereça uma alternativa real ao cancelamento. Desconto é a última carta e depende do líder.</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="send">Enviar resultado</button><button class="btn sec" id="review">Revisar minhas respostas</button><button class="btn sec" id="copy">Copiar meu resultado</button></div>
+<p class="save" id="endSave"></p>
+</div>
+</div>
+</section>
+
+
+</div></main>
+
+<script>
+{
+/* ---------- Configuração ----------
+   Cole aqui a URL do Apps Script (veja o LEIAME). Sem ela, o teste funciona, mas o resultado só pode ser copiado. */
+const ENVIO_URL="";
+
+/* ---------- Conteúdo ---------- */
+const TAGS={
+ aceita:["Aceita rápido","Você tende a registrar o cancelamento sem tentar uma alternativa. Antes de aceitar, mostre o que o cliente perde e ofereça um caminho que não seja o cancelamento."],
+ pressao:["Pressiona o cliente","Seus argumentos são bons, mas o tom disputa com o cliente. Troque \"não recomendo\" por \"a decisão é sua, só quero que decida sabendo de...\"."],
+ desconto:["Desconto fácil","Você oferece desconto cedo. Desconto ensina o cliente que pedir cancelamento dá desconto. Use só no fim, e sempre com o líder."],
+ promessa:["Promete resultado","Você promete o que não pode garantir. Isso resolve hoje e gera um cancelamento com raiva depois. Troque promessa por meta, prazo e acompanhamento."],
+ defensivo:["Defende em vez de ouvir","Você usa dados ou regras para discordar do cliente. Primeiro acolha e pergunte. O dado vem depois, para ajudar a decidir."],
+ raso:["Age sem diagnóstico","Você parte para uma ação (relatório, otimização, pergunta pronta) antes de entender o motivo real. Comece com uma pergunta aberta."]
+};
+
+const K=[
+ {t:"Qual é o principal motivo registrado nos pedidos de cancelamento de 2026?",o:[
+  ["Falta de pacientes novos",1,"Certo. De janeiro a outubro, 68% dos pedidos com motivo preenchido foram por falta de pacientes novos. Em novembro, 98%. Por isso quase toda conversa de retenção passa por mostrar resultado com números."],
+  ["Financeiro, contrato ou preço",0,"Não. Preço aparece em só 3% dos pedidos. Quando o cliente diz \"está caro\", quase sempre quer dizer \"não vejo retorno\"."],
+  ["Concorrente",0,"Não. Concorrente aparece em cerca de 2% dos pedidos."],
+  ["Necessidade deixou de existir",0,"É o segundo motivo, com 15% dos pedidos. O primeiro é falta de pacientes novos, com 68%."]]},
+ {t:"De onde vem a maior parte dos pedidos de cancelamento?",o:[
+  ["Clientes com menos de 6 meses de casa",0,"Não. Eles são 19% dos pedidos. Pesam muito no risco, mas não são a maioria."],
+  ["Clientes no fim da permanência (6 a 7 meses)",0,"Não. Eles são 14% dos pedidos."],
+  ["Clientes de 7 a 12 meses",0,"Não. Eles são 24% dos pedidos. Mas atenção: é a faixa em que a taxa de pedidos mais cresceu em dezembro (15% dos clientes da faixa)."],
+  ["Clientes com mais de 1 ano de casa",1,"Certo. São 43% dos pedidos. Cliente antigo também cancela, e a carteira antiga também precisa de contato."]]},
+ {t:"De janeiro a outubro, quantos pedidos de cancelamento o time conseguiu reter?",o:[
+  ["Cerca de 2 em cada 10",0,"Não. Foi o dobro disso."],["Cerca de 4 em cada 10",1,"Certo. A retenção média foi de 40%. Em novembro subiu para 44%. Cada 10 pontos a mais são cerca de 4 a 5 clientes por mês."],["Cerca de 6 em cada 10",0,"Não. 6 em cada 10 é o número de clientes que saíram."],["Cerca de 8 em cada 10",0,"Não. A retenção média foi de 40%."]]},
+ {t:"Em qual faixa de tempo de casa a retenção é mais baixa?",o:[
+  ["Menos de 6 meses",0,"Não. A retenção nessa faixa foi de 43%."],["6 a 7 meses, fim da permanência",1,"Certo. Só 33% são retidos. É quando o contrato termina e o cliente sente que pode sair \"sem custo\". É também quando a maturação da campanha acabou de terminar."],["7 a 12 meses",0,"Não é a mais baixa, mas é a faixa com a maior taxa de pedidos em dezembro."],["Mais de 1 ano",0,"Não. É a faixa com a maior retenção: 45%."]]},
+ {t:"Clientes com menos de 6 user bookings são 48% da base. Que parte dos pedidos de cancelamento eles representam?",o:[
+  ["Cerca de 30%",0,"Não. Eles pedem bem mais do que o peso que têm na base."],["Cerca de 48%, o mesmo peso da base",0,"Não. Eles pedem acima do peso que têm na base."],["Cerca de 59%",1,"Certo. São 59% dos pedidos, contra 48% da base. Por isso a meta é levar todo cliente a 6 ou mais user bookings: acima disso, o cliente cancela bem menos."],["Cerca de 90%",0,"Não. São 59%."]]},
+ {t:"Em média, quanto de MRR está em jogo em cada pedido de cancelamento?",o:[
+  ["Cerca de R$ 500",0,"Não. É mais de 3 vezes isso."],["Cerca de R$ 1.000",0,"Não. É quase o dobro."],["Cerca de R$ 1.800",1,"Certo. De janeiro a outubro foram R$ 81.614 de MRR em pedidos por mês, para 45 pedidos. Cada cliente retido mantém cerca de R$ 1.800 por mês, ou R$ 21.600 por ano."],["Cerca de R$ 5.000",0,"Não. É cerca de R$ 1.800."]]}
+];
+
+/* p = pontos (0 a 3). tag = tipo de erro. e = explicação */
+const S=[
+ {n:"Dr. Ricardo, ortopedista",f:[["Tempo de casa","1 ano e 4 meses"],["User bookings","11 por mês"],["Data","17 de dezembro"]],m:"Final de ano",
+  e:[{c:"Oi, tudo bem? Eu queria cancelar o Mídias 360 por um período. Pode ser com você?",o:[
+   ["Claro, doutor! Vou registrar o cancelamento e o senhor volta quando quiser.",0,"aceita","Aceita sem saber o motivo. Você perde a chance de entender e de reter."],
+   ["Oi, doutor! Pode sim. Qual o motivo? Final de ano?",2,"raso","Perguntar é certo, mas você entregou a resposta pronta. O cliente só confirma, e você não descobre o que está por trás."],
+   ["Oi, doutor, pode sim. Antes de tudo, me conta o que aconteceu? Quero entender se é algo da campanha ou uma questão da sua agenda neste período.",3,null,"Pergunta aberta, sem sugerir a resposta. Separa problema da campanha de questão de agenda, e cada caso pede um argumento diferente."],
+   ["Doutor, cancelar agora seria um erro. Janeiro é o melhor mês do ano para captar pacientes.",1,"pressao","Argumento certo na hora errada. Você ainda não sabe o motivo e já discorda. Soa como pressão."]]},
+   {x:"O doutor diz que é por causa do final de ano. Você explica que as campanhas já reduzem o investimento em dezembro e aumentam em janeiro.",c:"Mesmo sabendo disso, eu prefiro cancelar para revermos no ano que vem.",o:[
+   ["Tudo bem, vou passar para o time interno. Mas podemos marcar uma conversa no começo de janeiro?",0,"aceita","Aceita na primeira insistência. A conversa de janeiro perde força: com o cancelamento registrado, o cliente não tem motivo para voltar a falar."],
+   ["Doutor, só vejo desvantagem nessa pausa. O senhor vai perder tudo que construímos e janeiro é o melhor mês. Não recomendo.",1,"pressao","Os argumentos são bons, mas \"não recomendo\" disputa com o cliente. Ele já disse que decidiu. Pressão faz ele se defender."],
+   ["Entendo, doutor, e a decisão é sua. Só quero que decida sabendo de 2 pontos: se cancelar, a campanha perde o histórico de aprendizado, recomeça do zero e entra em nova permanência mínima. E janeiro é o mês com mais buscas. Uma alternativa: deixo a campanha no investimento mínimo até 5 de janeiro e no dia 6 conversamos 15 minutos com os números. Pode ser?",3,null,"Respeita a decisão, mostra o que está em jogo com fatos e oferece uma alternativa concreta, com data. O cliente ganha uma saída que não é o cancelamento."],
+   ["Doutor, se o senhor ficar, consigo 50% de desconto em dezembro.",1,"desconto","Desconto antes de esgotar os argumentos ensina que pedir cancelamento dá desconto. E o cliente nem falou de preço."]]}]},
+
+ {n:"Dra. Camila, dermatologista",f:[["Tempo de casa","10 meses"],["User bookings","3 por mês"],["Visitas ao perfil","+35% em 3 meses"],["Cliques para ligar","42 no mês"]],m:"Falta de pacientes novos",
+  e:[{c:"Olha, não estou vendo pacientes novos chegando. Acho que não está funcionando. Quero cancelar.",o:[
+   ["Doutora, está funcionando sim! Suas visitas ao perfil subiram 35%.",1,"defensivo","Dado certo, usado para discordar. Visita não é paciente. A cliente vai sentir que você não ouviu."],
+   ["Entendo, doutora, e é justo cobrar isso. Olhei seus números: as visitas ao perfil subiram 35% e tivemos 42 cliques para ligar no mês. Quero entender onde esses contatos estão se perdendo. Hoje, quem atende as ligações e o WhatsApp da clínica?",3,null,"Acolhe, mostra dados concretos e investiga o caminho do paciente. Muitas vezes o problema está no atendimento, na agenda ou no preço, não na campanha."],
+   ["Que pena, doutora. Vou registrar o pedido de cancelamento.",0,"aceita","Aceita sem diagnóstico, mesmo com sinais de que a campanha está gerando contatos."],
+   ["Doutora, vou pedir uma otimização da campanha para o time de mídia e te dou retorno.",1,"raso","Ação sem diagnóstico. Pode até ajudar, mas você ainda não sabe se o problema é a campanha."]]},
+   {x:"A doutora diz que a secretária atende tudo, mas que ninguém comenta ter vindo do Google.",c:"Ninguém aqui no consultório fala que veio do Google. Não vejo resultado.",o:[
+   ["Doutora, os pacientes vieram, sim. Os números não mentem.",1,"defensivo","Discute com a percepção dela em vez de ajudar a medir. Ela vai confiar mais no que vê no consultório do que no seu relatório."],
+   ["Faz sentido, quase nenhum paciente diz sozinho de onde veio. Proposta: por 30 dias, a secretária pergunta a todo paciente novo \"como nos conheceu?\" e eu acompanho as ligações e os agendamentos da campanha. No dia 20 de janeiro olhamos os dois números lado a lado. Se o resultado não aparecer, a senhora decide com dados.",3,null,"Transforma opinião em medição, com prazo. Respeita a decisão dela e dá um motivo concreto para continuar."],
+   ["Vamos aumentar o investimento que os pacientes vão aparecer, tenho certeza.",1,"promessa","Promete resultado e pede mais dinheiro para quem já acha que não funciona."],
+   ["Entendo. Então vou seguir com o cancelamento e, se quiser voltar, é só chamar.",0,"aceita","Desiste com a cliente na faixa de 7 a 12 meses, a de maior risco agora, e com sinais de que a campanha gera contatos."]]}]},
+
+ {n:"Dr. Felipe, cardiologista",f:[["Tempo de casa","3 meses"],["User bookings","1 por mês"],["Perfil","sem foto, 2 serviços, poucos horários abertos"]],m:"Expectativa da venda",
+  e:[{c:"Já são 3 meses e não aconteceu nada. Na venda me falaram que ia encher minha agenda.",o:[
+   ["Doutor, o vendedor não deveria ter dito isso. O Google Ads leva tempo.",1,"defensivo","Culpar outra área tira a confiança na empresa inteira. Explicar a maturação é certo. Culpar não é."],
+   ["Entendo a frustração, doutor. Em 3 meses a campanha ainda está aprendendo, mas olhei seu perfil e tem coisas que travam o agendamento: sem foto, só 2 serviços e poucos horários abertos. Posso fazer esses ajustes com o senhor em 20 minutos esta semana? Quinta às 14h funciona?",3,null,"Honesto sobre a maturação, sem culpar ninguém, e mostra o que dá para melhorar agora. O perfil é onde o paciente decide se agenda."],
+   ["Fica tranquilo, doutor, em mais um mês sua agenda vai estar cheia.",0,"promessa","Repete a promessa que gerou a frustração. Se não acontecer, o cancelamento vem com raiva."],
+   ["Doutor, posso te mandar o relatório completo do mês para o senhor ver os números?",1,"raso","Relatório sozinho não responde à frustração. Com 1 user booking por mês, os números não vão convencer."]]},
+   {x:"Você explica a maturação e aponta os ajustes do perfil.",c:"Eu assinei achando que ia ter resultado rápido. Quero sair.",o:[
+   ["Doutor, o senhor assinou um contrato de 6 meses. Se cancelar agora, vai ter multa.",0,"pressao","Ameaçar com o contrato vira briga e pode virar problema jurídico. O contrato existe, mas não é argumento de retenção."],
+   ["Entendo. Te proponho uma coisa: fazemos os ajustes no perfil esta semana e combinamos uma meta simples para os próximos 30 dias, por exemplo chegar a 6 agendamentos no mês. No dia 20 de janeiro olhamos juntos. Se não evoluir, conversamos sobre os próximos passos. Combinado?",3,null,"Plano com meta clara e data. O cliente sente que tem controle. E 6 user bookings é o número que mais segura cliente na base."],
+   ["Consigo um desconto nos próximos 3 meses para o senhor continuar.",1,"desconto","Desconto não resolve o problema real, que é o perfil travando o agendamento. Daqui a 3 meses o pedido volta."],
+   ["Tudo bem, doutor, vou verificar com o time se dá para cancelar.",0,"aceita","Aceita sem tentar. E clientes com menos de 6 meses são onde o time concentra o trabalho de retenção."]]}]},
+
+ {n:"Dra. Renata, ginecologista",f:[["Tempo de casa","6 meses"],["User bookings","9 por mês"],["Investimento","R$ 1.800 por mês"],["Consulta particular","R$ 350"]],m:"Fim da permanência",
+  e:[{c:"O contrato de 6 meses acabou, né? Então quero encerrar.",o:[
+   ["Isso, doutora, a permanência acabou. Posso encerrar sem custo.",0,"aceita","Aceita no primeiro contato, na faixa com a pior retenção do ano: só 33% dos clientes de 6 a 7 meses são retidos."],
+   ["Acabou sim, doutora, e chegou na melhor fase: a campanha terminou o período de aprendizado e a senhora está com 9 agendamentos por mês. Antes de decidir, posso entender o que a senhora esperava e não aconteceu?",3,null,"Confirma o fato, mostra resultado concreto e pergunta o motivo real. O fim do contrato quase nunca é o motivo de verdade."],
+   ["Doutora, para renovar consigo um valor especial.",1,"desconto","Desconto para quem tem 6 meses e bom resultado não é a linha certa. A maturação acabou de terminar: agora é que a campanha rende."],
+   ["Doutora, se encerrar agora, vai jogar fora 6 meses de investimento.",1,"pressao","É verdade, mas soa como culpa. A cliente vai se defender em vez de pensar."]]},
+   {x:"A doutora diz que esperava mais pelo valor que paga.",c:"Achei caro pelo que recebi.",o:[
+   ["Posso ver com meu líder um desconto para a senhora.",1,"desconto","Pula direto para o desconto sem mostrar o valor que ela já recebe."],
+   ["Vamos fazer a conta juntas? 9 pacientes novos por mês a R$ 350 dão R$ 3.150 só na primeira consulta, contra R$ 1.800 de investimento. E muitos voltam para retorno e exames. Se mesmo assim o valor pesar, posso revisar o investimento ideal para sua cidade e especialidade, em vez de parar.",3,null,"Mostra o retorno com os números dela e oferece ajustar o investimento (pela IMV) antes de qualquer desconto."],
+   ["Entendo, doutora. Então vou registrar o encerramento.",0,"aceita","Aceita sem fazer a conta, mesmo com um resultado que se paga."],
+   ["Doutora, nosso preço está na média do mercado, não é caro.",1,"defensivo","Discute o preço em vez de mostrar o retorno. Para ela, caro é pagar sem ver resultado."]]}]},
+
+ {n:"Dr. Marcos, oftalmologista",f:[["Tempo de casa","2 anos e 3 meses"],["User bookings","14 por mês"]],m:"Necessidade deixou de existir",
+  e:[{c:"Minha agenda está cheia, não preciso mais do Google.",o:[
+   ["Que ótimo, doutor! Então vou registrar o cancelamento.",0,"aceita","Aceita sem entender. Agenda cheia é sinal de que a campanha funciona, não de que acabou o motivo para ela existir."],
+   ["Doutor, a agenda está cheia por causa da campanha. Se parar, ela esvazia.",1,"pressao","Pode ser verdade, mas soa como ameaça."],
+   ["Que bom, doutor, parabéns! Me conta: a agenda está cheia com os pacientes e procedimentos que o senhor mais quer atender? Muitos médicos nessa fase usam a campanha para trazer mais procedimentos ou mais pacientes particulares.",3,null,"Comemora com ele e muda a conversa: de \"mais pacientes\" para \"pacientes melhores\". Abre um novo uso para a campanha."],
+   ["Que bom, doutor! Posso reduzir o investimento para manter só um fluxo menor?",2,null,"Boa alternativa, mas chega cedo. Antes de entender o que ele quer, você já oferece menos."]]},
+   {x:"O doutor diz que até gostaria de mais cirurgias, mas não quer pensar nisso agora.",c:"Não quero gastar mais com isso agora.",o:[
+   ["Doutor, o senhor vai se arrepender quando a agenda esvaziar.",0,"pressao","Pressão com tom de ameaça. Com cliente antigo, isso desgasta uma relação de mais de 2 anos."],
+   ["Entendo. Então sugiro: reduzimos o investimento para o mínimo e mantemos a campanha ativa, com foco em cirurgias. Assim o senhor não perde o histórico de 2 anos e, se a agenda abrir espaço, aumentamos em 1 dia. Se mesmo assim preferir parar, eu registro e deixo tudo documentado para uma volta rápida.",3,null,"Respeita o \"não quero gastar\", oferece um caminho mais barato que mantém o histórico e deixa a decisão com ele."],
+   ["Tudo bem, doutor. Se quiser voltar, é só chamar.",0,"aceita","Aceita sem oferecer a alternativa de reduzir, que resolvia o que ele pediu."],
+   ["Posso te dar 3 meses com 30% de desconto.",1,"desconto","O cliente não falou de preço. Ele falou que não quer gastar agora. Reduzir o investimento resolve melhor."]]}]},
+
+ {n:"Dra. Juliana, pediatra",f:[["Tempo de casa","1 ano e 6 meses"],["User bookings","5 por mês"]],m:"Financeiro",
+  e:[{c:"Este mês está difícil. Não consigo pagar o Mídias 360. Quero cancelar.",o:[
+   ["Doutora, consigo 40% de desconto para a senhora ficar.",1,"desconto","Oferece algo que você não pode prometer sozinho, antes de entender o tamanho do problema."],
+   ["Obrigado por me falar com sinceridade, doutora. Isso é pontual, de alguns meses, ou é uma mudança maior na clínica? Pergunto porque existem caminhos diferentes para cada caso.",3,null,"Agradece a sinceridade e faz a pergunta que define a solução. Problema de alguns meses pede uma saída diferente de problema permanente."],
+   ["Entendo, doutora. Vou registrar o cancelamento.",0,"aceita","Aceita sem saber se o problema é pontual."],
+   ["Doutora, o investimento se paga com 2 ou 3 pacientes.",1,"defensivo","Pode ser verdade, mas ignora o que ela acabou de dizer: o caixa está apertado agora."]]},
+   {x:"A doutora diz que é pontual, deve durar 2 ou 3 meses.",c:"É pontual, uns 2 ou 3 meses. Mas agora não cabe mesmo.",o:[
+   ["Entendo. Cancelo e a senhora volta quando melhorar.",0,"aceita","Para um problema de 2 ou 3 meses, cancelar faz ela perder 1 ano e meio de histórico."],
+   ["Então proponho: ajustamos o investimento para um valor menor nesses meses, olhando o mínimo que ainda funciona na sua cidade e especialidade. Vou levar o seu caso ao meu líder hoje e te dou retorno até amanhã às 12h. Assim a senhora não perde 1 ano e meio de histórico.",3,null,"Alternativa real para um problema pontual, compromisso com prazo e o caso vai ao líder. Cliente antigo pode ter uma condição especial, mas quem decide é o líder."],
+   ["Fica tranquila, com mais pacientes o dinheiro volta logo.",1,"promessa","Promete resultado para quem está sem caixa. Se não vier, a confiança acaba."],
+   ["Posso te dar 2 meses grátis.",1,"desconto","Você não pode garantir isso sem aprovação. E dá um precedente difícil de desfazer."]]}]},
+
+ {n:"Dr. André, urologista",f:[["Tempo de casa","1 ano"],["User bookings","7 por mês"],["Investimento","R$ 1.600 por mês"]],m:"Concorrente",
+  e:[{c:"Uma agência me ofereceu Google Ads pela metade do preço. Vou trocar.",o:[
+   ["Doutor, essas agências não entendem nada de saúde. O senhor vai se arrepender.",0,"pressao","Falar mal do concorrente tira a sua credibilidade e soa como medo."],
+   ["Entendo, doutor, faz sentido comparar. Para comparar certo: o que exatamente está incluído na proposta? Pergunto porque nossas campanhas levam o paciente direto para o seu perfil na Doctoralia, onde ele agenda, e hoje são 7 agendamentos por mês vindos daí.",3,null,"Concorda com a comparação e ajuda a fazer ela direito. Mostra um diferencial com o número dele, sem atacar ninguém."],
+   ["Consigo igualar o preço.",1,"desconto","Você não pode prometer isso. E troca a conversa de valor por uma guerra de preço."],
+   ["Tudo bem, doutor, boa sorte com a agência!",0,"aceita","Desiste sem nem saber o que a agência oferece."]]},
+   {x:"O doutor diz que a proposta parece parecida e insiste no preço.",c:"Mas metade do preço é metade do preço.",o:[
+   ["É verdade, o preço é menor. Mas o que importa é quanto custa cada paciente novo. Hoje o senhor paga cerca de R$ 230 por agendamento. Se trocar, a agência começa uma campanha do zero e o aprendizado de 1 ano fica para trás. Posso montar essa conta lado a lado para o senhor decidir com números?",3,null,"Concorda com o fato e muda a métrica: de preço para custo por paciente. Oferece a comparação, não uma briga."],
+   ["Doutor, o barato sai caro.",1,"pressao","Frase pronta. Não traz nenhum dado e soa como pressão."],
+   ["Vou ver com meu líder se consigo um preço parecido.",1,"desconto","Pula para preço sem mostrar o custo por paciente, que é o argumento mais forte."],
+   ["Ok, doutor, vou registrar o cancelamento.",0,"aceita","Aceita na primeira insistência."]]}]},
+
+ {n:"Dra. Beatriz, endocrinologista",f:[["Tempo de casa","8 meses"],["User bookings","6 por mês"]],m:"Suspensão de atividades",
+  e:[{c:"Vou ficar 2 meses afastada a partir de janeiro. Quero cancelar.",o:[
+   ["Tudo bem, doutora, cancelo a partir de janeiro.",0,"aceita","Aceita sem saber quanto tempo ela fica fora nem quando volta."],
+   ["Doutora, não recomendo parar. A campanha perde força.",1,"pressao","Ignora que ela não vai atender. Anúncio rodando com a agenda fechada é dinheiro jogado fora, e ela sabe disso."],
+   ["Entendi, doutora. Faz sentido não pagar anúncio com a agenda fechada. Quais são as datas de saída e de volta? Quero programar isso de um jeito que a senhora não perca o histórico da campanha e já volte com pacientes agendados.",3,null,"Concorda com o que é justo e já pensa na volta. Mostra um benefício concreto de não cancelar."],
+   ["Tudo bem. E outro profissional da clínica vai atender nesse período?",2,null,"Pergunta útil, mas sem mostrar que você entendeu o pedido nem para onde a conversa vai."]]},
+   {x:"A doutora passa as datas.",c:"Saio dia 10 de janeiro e volto dia 10 de março. Mesmo assim acho mais simples cancelar.",o:[
+   ["Para ficar simples para a senhora, eu cuido de tudo: vejo com o time a melhor forma de suspender a campanha nesse período sem perder o histórico, e deixo a volta programada 2 semanas antes do seu retorno, para a agenda de março já começar a encher. Te confirmo amanhã como fica. Combinado?",3,null,"Tira o trabalho dela e mostra o ganho de não cancelar: voltar já com agenda. E confirma com o time antes de prometer."],
+   ["Ok, cancelo e no retorno a senhora reativa.",0,"aceita","Aceita. Na volta ela começa do zero, com nova permanência, e talvez nem volte."],
+   ["Doutora, cancelar dá mais trabalho, porque depois tem contrato novo.",1,"pressao","É verdade, mas soa como ameaça burocrática."],
+   ["Mantemos tudo rodando, assim a senhora não perde nada.",0,"promessa","Ela vai pagar anúncio sem atender. Quando perceber, vai se sentir enganada."]]}]},
+
+ {n:"Dr. Paulo, otorrinolaringologista",f:[["Tempo de casa","2 meses"],["User bookings","2 por mês"]],m:"Atendimento",
+  e:[{c:"Ninguém fala comigo. Só recebo relatório. Quero cancelar.",o:[
+   ["Doutor, no primeiro mês é só relatório mesmo. A primeira reunião é no segundo mês.",1,"defensivo","Explica o processo para quem está reclamando do processo. Correto, mas não resolve nada."],
+   ["Doutor, peço desculpas. O senhor tem razão de esperar mais contato. Quero corrigir isso agora: posso te ligar hoje às 17h para mostrar o que já aconteceu na campanha e o que vem nas próximas semanas?",3,null,"Assume o problema sem desculpas longas e age rápido, com hora marcada."],
+   ["Que pena, doutor. Vou registrar o pedido.",0,"aceita","Aceita uma reclamação de atendimento, que é a mais fácil de resolver."],
+   ["Doutor, vou te mandar o relatório de novo com mais detalhes.",1,"raso","Responde à falta de contato com mais relatório, que é justamente o que ele reclamou."]]},
+   {x:"Você pede desculpas e propõe uma ligação.",c:"Não adianta, já perdi a confiança.",o:[
+   ["Entendo. Confiança se reconstrói com ação, não com mensagem. Proposta: nos próximos 30 dias eu sou seu contato direto, falo com o senhor toda semana com os números, e meu líder participa da primeira conversa. Se no fim de janeiro o senhor ainda sentir o mesmo, respeito a sua decisão.",3,null,"Compromisso concreto, com frequência, prazo e o líder junto. E deixa a decisão final com ele."],
+   ["Entendo, doutor. Vou seguir com o cancelamento.",0,"aceita","Aceita sem oferecer nenhuma mudança real."],
+   ["Doutor, prometo que a partir de agora vai ser diferente.",1,"promessa","Promessa vaga. Ele já ouviu isso antes e vai cobrar."],
+   ["Doutor, mas a gente mandou os relatórios todo mês.",1,"defensivo","Defende o time em vez de reconhecer o problema. Ele vai confirmar que ninguém ouve."]]}]}
+];
+
+const R={d:[["c","Sim, eu queria cancelar nosso Mídias 360 por um período"],["c","Pode ser com você?"],["m","Oi, dr! Podemos falar sim"],["m","Qual a razão para o cancelamento? Final de ano?"],["c","Isso"],["m","Dr não precisa se preocupar com isso... as campanhas estão programadas para terem uma redução no investimento. E vamos turbinar em janeiro logo no início, que é o período que mais temos busca no Google."],["c","Mesmo sabendo disso eu prefiro cancelar para revermos no ano que vem"],["m","Tá certo, eu vou passar pro time interno"],["m","Mas de qualquer forma, vamos marcar um papo rápido?"],["c","Sim, mas cancela com a data de hoje"]],
+ o:[["Na explicação sobre janeiro, que estava errada.",0,"defensivo","A explicação estava certa e bem feita. O problema veio depois."],
+  ["Na primeira pergunta, porque sugeriu o motivo (\"Final de ano?\").",2,"raso","É um erro menor: o cliente só confirmou e não falou mais nada. Mas não foi ali que a conversa se perdeu."],
+  ["Na resposta à segunda insistência: aceitou na hora, sem mostrar o que ele perde e sem oferecer uma alternativa.",3,null,"Isso. Depois de \"vou passar pro time interno\", o pedido de conversa perdeu a força e o cliente pediu para cancelar com a data de hoje. A resposta certa era a da Parte 2, com o Dr. Ricardo."],
+  ["No tempo de resposta, porque demorou alguns minutos.",0,"raso","Alguns minutos é um tempo razoável no WhatsApp. Não foi isso que decidiu a conversa."]]};
+
+/* ---------- Passos ---------- */
+const Q=[];
+K.forEach((k,i)=>Q.push({id:"k"+i,part:1,k}));
+S.forEach((s,i)=>s.e.forEach((e,j)=>Q.push({id:"s"+i+"-"+j,part:2,s,si:i,ej:j,e})));
+Q.push({id:"r0",part:3,r:R});
+const N=Q.length;
+const PARTS={1:"Parte 1 · Os números",2:"Parte 2 · Na conversa",3:"Parte 3 · Caso real"};
+
+const optsOf=q=>q.k?q.k.o.map(o=>({t:o[0],p:o[1],tag:null,e:o[2]})):(q.e||q.r).o.map(o=>({t:o[0],p:o[1],tag:o[2],e:o[3]}));
+const maxOf=q=>q.k?1:3;
+
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function order(q){const n=optsOf(q).length,a=[...Array(n).keys()];let x=hash(q.id+"m360");for(let i=n-1;i>0;i--){x=Math.imul(x^(x>>>15),2246822507)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function score(a){let c=0,cm=0,k=0,km=0,n=0;const tags={};Q.forEach(q=>{const v=a[q.id];const o=optsOf(q);if(q.k){km++;}else cm+=3;if(v==null)return;n++;const op=o[v];if(!op)return;if(q.k)k+=op.p;else{c+=op.p;if(op.p<3&&op.tag)tags[op.tag]=(tags[op.tag]||0)+(3-op.p)}});return{c,cm,k,km,n,tags}}
+
+/* ---------- Estado ---------- */
+let st={i:0,a:{},view:"q",nome:"",sent:0};
+const LS="m360-teste-retencao-v1";
+function persist(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+
+function render(){
+ persist();
+ const i=st.i;
+ $("prog").style.width=(Math.min(i,N+1)/(N+1)*100)+"%";
+ $("vIntro").hidden=i!==0;$("vQ").hidden=!(i>=1&&i<=N);$("vEnd").hidden=i!==N+1;
+ if(i===0){const n=Object.keys(st.a).length;$("resume").hidden=!(n>0&&n<N);$("go").textContent=n>0?"Ir para o início do teste":"Começar o teste";}
+ else if(i<=N)renderQ(Q[i-1]);else renderEnd();
+ window.scrollTo({top:0});
+}
+
+function bub(who,t,cls=""){return `<div class="bub ${who} ${cls}">${esc(t)}</div>`}
+
+function renderQ(q){
+ const pos=Q.indexOf(q)+1;
+ $("qPart").textContent=PARTS[q.part];
+ $("qNum").textContent="Pergunta "+pos+" de "+N;
+ let chat="",ficha="",ctx="",title="",ask="";
+ if(q.k){title=q.k.t;ask="Escolha uma resposta.";$("qChat").hidden=true;}
+ else if(q.r){title="Onde a chance de reter foi perdida?";chat=`<div class="who">Conversa real, sem nomes. Em verde, a CS. Em branco, o cliente.</div>`+q.r.d.map(([w,t])=>bub(w,t)).join("");ask="Escolha o ponto principal.";$("qChat").hidden=false;}
+ else{
+  const s=q.s;title=s.n;
+  ficha=`<span><i>Motivo</i>${esc(s.m)}</span>`+s.f.map(([l,v])=>`<span><i>${esc(l)}</i>${esc(v)}</span>`).join("");
+  if(q.ej===0){chat=`<div class="who">${esc(s.n)} escreve no WhatsApp</div>`+bub("c",q.e.c);ask="Qual é a melhor primeira resposta?";}
+  else{const prev=s.e[0],pv=st.a["s"+q.si+"-0"];const mine=pv!=null?optsOf(Q.find(x=>x.id==="s"+q.si+"-0"))[pv].t:null;
+   chat=`<div class="who">Etapa 2. O cliente insiste.</div>`+bub("c",prev.c)+(mine?bub("m",mine):"")+`<div class="note">${esc(q.e.x)}</div>`+bub("c",q.e.c);
+   ask="O cliente insistiu. Qual é a melhor resposta agora?";}
+  $("qChat").hidden=false;
+ }
+ $("qTitle").textContent=title;$("qFicha").innerHTML=ficha;$("qFicha").hidden=!ficha;$("qChat").innerHTML=chat;$("qCtx").textContent=ctx;$("qAsk").textContent=ask;
+ const o=optsOf(q),ans=st.a[q.id],done=ans!=null,mx=maxOf(q);
+ $("qOpts").innerHTML=order(q).map(ix=>{const op=o[ix];const cls=done?` p${q.k?(op.p?3:0):op.p}${ix===ans?" pick":""}`:"";
+  const sc=done?`<span class="sc">${q.k?(op.p?"Certa":"Errada"):(op.p===3?"Melhor resposta · 3 pontos":op.p+(op.p===1?" ponto":" pontos"))}</span>${ix===ans?'<span class="youpick">Sua escolha</span>':""}<br>`:"";
+  return `<button class="opt${cls}" data-ix="${ix}" ${done?"disabled":""}>${sc}${esc(op.t)}${done?`<span class="ex">${esc(op.e)}</span>`:""}</button>`}).join("");
+ if(done){const op=o[ans];const best=op.p===mx;
+  $("qVer").innerHTML=`<div class="verdict">${best?"<b>Boa!</b> Você escolheu a melhor resposta.":(q.k?"<b>Não foi dessa vez.</b> Veja a resposta certa em verde.":`<b>Você fez ${op.p} de 3 pontos.</b> A melhor resposta está em verde.`)}${!best&&op.tag?` Tipo de erro: <b>${esc(TAGS[op.tag][0])}</b>.`:""}</div>`;}
+ else $("qVer").innerHTML="";
+ $("next").disabled=!done;$("next").textContent=st.i===N?"Ver meu resultado":"Próxima";
+ $("saveMsg").textContent=saveTxt;
+}
+
+function renderEnd(){
+ const r=score(st.a);const pc=Math.round(r.c/r.cm*100);
+ $("ePct").textContent=pc+"%";
+ $("eTitle").textContent=pc>=85?"Pronto para reter":pc>=65?"No caminho certo":"Vale treinar mais";
+ $("eSub").textContent=`${r.c} de ${r.cm} pontos nas conversas (Partes 2 e 3). ${r.n} de ${N} perguntas respondidas.`;
+ const parts=[["Na conversa",r.c,r.cm],["Os números",r.k,r.km]];
+ $("eParts").innerHTML=parts.map(([l,v,m])=>`<div class="row"><span>${l}</span><span class="tr"><i style="width:${m?v/m*100:0}%"></i></span><b>${v}/${m}</b></div>`).join("");
+ const top=Object.entries(r.tags).sort((a,b)=>b[1]-a[1]);
+ $("eTrap").innerHTML=top.length?`<h3>Seu erro mais comum: ${esc(TAGS[top[0][0]][0])}</h3><p style="margin:0">${esc(TAGS[top[0][0]][1])}</p>`+(top[1]?`<p class="mut" style="margin:10px 0 0;font-size:14px">Em segundo lugar: ${esc(TAGS[top[1][0]][0])}.</p>`:""):`<h3>Nenhum padrão de erro</h3><p style="margin:0">Você escolheu a melhor resposta em todas as conversas.</p>`;
+ $("endSave").textContent=saveTxt;
+}
+
+function resultText(){const p=payload();return `Teste de retenção M360 · ${p.nome}
+Conversa: ${p.conversa_pct}% (${p.conversa}) · Números: ${p.numeros}
+Erro mais comum: ${p.erro_principal}
+Respostas: `+Object.entries(p.respostas).map(([k,v])=>k+"="+(v.split(" ")[0]||"-")).join(" ")}
+function _old(){const r=score(st.a),top=Object.entries(r.tags).sort((a,b)=>b[1]-a[1])[0];return `Teste de retenção M360: ${Math.round(r.c/r.cm*100)}% nas conversas (${r.c}/${r.cm}), ${r.k}/${r.km} nos números. Erro mais comum: ${top?TAGS[top[0]][0]:"nenhum"}.`}
+
+/* ---------- Envio ---------- */
+let saveTxt="";
+function setSave(t){saveTxt=t;const a=$("saveMsg"),b=$("endSave");if(a)a.textContent=t;if(b)b.textContent=t}
+function payload(){const r=score(st.a),top=Object.entries(r.tags).sort((a,b)=>b[1]-a[1]);const resp={};Q.forEach((q,ix)=>{const v=st.a[q.id];const o=optsOf(q);const lab=q.k?"P1."+(ix+1):q.r?"P3.caso":"P2."+(q.si+1)+"."+(q.ej+1);resp[lab]=v==null?"":(o[v].p+" pts"+(o[v].tag?" ("+TAGS[o[v].tag][0]+")":""))});
+ return {nome:st.nome||"",data:new Date().toLocaleString("pt-BR"),conversa_pct:Math.round(r.c/r.cm*100),conversa:r.c+"/"+r.cm,numeros:r.k+"/"+r.km,respondidas:r.n+"/"+N,erro_principal:top[0]?TAGS[top[0][0]][0]:"Nenhum",erro_2:top[1]?TAGS[top[1][0]][0]:"",respostas:resp}}
+async function send(){
+ if(!ENVIO_URL){setSave("O envio automático não está configurado. Use \"Copiar meu resultado\" e mande para o Edgar.");return}
+ setSave("Enviando...");
+ try{await fetch(ENVIO_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())});st.sent=1;persist();setSave("Resultado enviado para o Edgar.")}
+ catch(e){setSave("Não consegui enviar. Use \"Copiar meu resultado\" e mande para o Edgar.")}
+}
+
+/* ---------- Eventos ---------- */
+$("go").onclick=()=>{if(!st.nome){setSave("");$("who").textContent="Escreva seu nome para começar.";$("nome").focus();return}st.i=1;render()};
+$("resume").onclick=()=>{const f=Q.findIndex(q=>st.a[q.id]==null);st.i=f<0?N+1:f+1;render()};
+$("qOpts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const q=Q[st.i-1];if(st.a[q.id]!=null)return;st.a[q.id]=+b.dataset.ix;render()};
+$("next").onclick=()=>{st.i=Math.min(N+1,st.i+1);render();if(st.i===N+1&&!st.sent)send()};
+$("back").onclick=()=>{st.i=Math.max(0,st.i-1);render()};
+$("review").onclick=()=>{st.i=1;render()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(resultText());$("copy").textContent="Copiado"}catch(e){$("endSave").textContent=resultText()}};
+$("send").onclick=send;
+$("nome").oninput=e=>{st.nome=e.target.value.trim();persist()};
+
+/* ---------- Início ---------- */
+function start(d){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(LS))}catch(e){}
+ const src=(d&&d.a)?d:saved;
+ if(src&&src.a)st={i:Math.min(src.i|0,N+1),a:src.a,view:"q",nome:src.nome||"",sent:src.sent||0};
+ $("nome").value=st.nome||"";
+ render();
+}
+start({});
+}
+</script>
+</body>
+</html>
