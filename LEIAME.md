@@ -1,3 +1,19 @@
+# Testes do M360
+
+- Teste de retenção: `index.html` · https://edgarfilho-lab.github.io/teste-retencao-m360/
+- Teste de farming: `farming/index.html` · https://edgarfilho-lab.github.io/teste-retencao-m360/farming/
+
+Os dois enviam para a mesma planilha. O de retenção grava na primeira aba. O de farming grava na aba "Farming".
+
+Colunas do teste de farming: N1 a N4 são as perguntas de números. S1.1 a S14.1 são as situações (S = situação, depois o número da etapa).
+
+## Atualizar o script depois de mudar o código
+
+1. Na planilha, abra **Extensões > Apps Script**, cole o código novo do `apps-script.gs` e salve.
+2. Clique em **Implantar > Gerenciar implantações**.
+3. Clique no lápis da implantação que já existe. Em "Versão", escolha **Nova versão** e clique em **Implantar**.
+4. A URL continua a mesma. Não precisa mudar nada nos testes.
+
 # Teste de retenção M360
 
 O teste é o arquivo `index.html`. Ele funciona sozinho, sem login. A pessoa escreve o nome antes de começar. No fim, o resultado vai para uma planilha Google.

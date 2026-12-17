@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de farming M360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0d3242);--mut:light-dark(#3d5a66,#9fc3d0);--line:light-dark(#b9dbe6,#1d4a5c);--pink:#ff2e7e;--pinkt:light-dark(#c4145a,#ff6b9d);--ok:light-dark(#0b7a55,#4fd1a0);--mid:light-dark(#9a5b00,#f0b54a);--bad:light-dark(#c41f5a,#ff6b9d);--cli:light-dark(#ffffff,#123d4f);--me:light-dark(#cdf3d8,#14513a);--chat:light-dark(#eef7fa,#0a2c3a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:10px 22px;border-radius:10px;border:0;background:var(--pink);color:#fff;font-weight:600;font-size:16px}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+header.top b{font-family:"Space Grotesk";font-weight:700}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+</style>
+<header class="top"><div class="wrap"><b>Mídias 360</b><span class="mut">Teste de farming e acompanhamento</span></div>
+<div class="bar"><i id="prog"></i></div></header>
+
+<style>
+main{padding:28px 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:18px;max-width:58ch;margin:16px 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{background:var(--card);padding:16px}
+.nums b{display:block;font-family:"Space Grotesk";font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.1}
+.nums span{font-size:13px;color:var(--mut);display:block;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border-top:3px solid var(--ink);padding-top:10px}
+.how h3{font-size:18px;margin-bottom:4px}
+.how p{margin:0;font-size:15px;color:var(--mut)}
+.src{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .nm{font-family:"Space Grotesk";font-size:22px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin:18px 0 6px;border-bottom:1.5px solid var(--line)}
+.bars div{flex:1;background:var(--ink);border-radius:6px 6px 0 0;position:relative}
+.bars div.low{background:var(--pink)}
+.bars div span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-weight:700;font-size:15px}
+.bl{display:flex;gap:14px}.bl span{flex:1;text-align:center;font-size:13px;color:var(--mut)}
+.sig{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sig span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.flag{margin-top:14px;font-weight:600;color:var(--pinkt);font-size:15px}
+input.nm{font:inherit;font-size:16px;min-height:44px;width:100%;max-width:360px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+<main><div class="wrap">
+
+<section id="vIntro" hidden>
+<div class="hero">
+<div>
+<h1>O melhor momento de reter é antes do pedido</h1>
+<p class="lead">No farming, o cliente quase nunca avisa que está insatisfeito. Ele só some e, meses depois, pede para cancelar. Este teste mostra situações de handover, carteira, Risk Score, reunião e expansão. Tem 21 perguntas e leva cerca de 15 minutos.</p>
+<label for="nome" style="display:block;font-weight:600;margin:20px 0 6px">Seu nome</label>
+<input id="nome" class="nm" autocomplete="name" placeholder="Nome e sobrenome">
+<p id="who" class="mut" style="margin:8px 0 0;font-size:14px">Seu resultado vai para o Edgar com o seu nome.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="go">Começar o teste</button><button class="btn sec" id="resume" hidden>Continuar de onde parei</button></div>
+</div>
+<div class="card" aria-label="Exemplo de cliente em risco">
+<div class="mut" style="font-size:13px">Cliente fictícia</div>
+<div class="nm">Dra. Larissa, dermatologista</div>
+<div class="mut" style="font-size:14px">9 meses de casa · user bookings por mês</div>
+<div class="bars"><div style="height:80%"><span>8</span></div><div style="height:50%"><span>5</span></div><div class="low" style="height:30%"><span>3</span></div></div>
+<div class="bl"><span>Setembro</span><span>Outubro</span><span>Novembro</span></div>
+<div class="sig"><span>Último contato há 45 dias</span><span>Nunca reclamou</span><span>Risk Score 1: agenda baixa</span></div>
+<div class="flag">Ela ainda não pediu para cancelar. Este é o momento de agir.</div>
+</div>
+</div>
+
+<div class="nums">
+<div><b>342</b><span>clientes com menos de 6 user bookings em acompanhamento em dezembro.</span></div>
+<div><b>78%</b><span>deles têm baixa disponibilidade de agenda (268 clientes).</span></div>
+<div><b>11</b><span>estão com o perfil sem risco: agenda, convênio e preço ok.</span></div>
+<div><b>4,3%</b><span>dos clientes com 6+ UB pedem cancelamento por mês. Com menos de 6 UB, são 6,7%.</span></div>
+</div>
+<div class="how">
+<div><h3>Números e handover</h3><p>4 perguntas sobre a carteira e 3 sobre receber o cliente do onboarding no dia 60.</p></div>
+<div><h3>Carteira e Risk Score</h3><p>3 perguntas de prioridade e 6 sobre sinais de risco, perfil e pedidos para a Metrico.</p></div>
+<div><h3>Reunião e expansão</h3><p>3 perguntas sobre acompanhamento e 2 sobre quando oferecer, ou não, mais investimento.</p></div>
+</div>
+<p class="src">Fontes: planilha "M360 - Doctor Risk Score" (acompanhamento de dezembro, 03/12 a 17/12/2026) e planilha "Controle - Churn Mídias360 BR" (jan a out/2026). Os clientes do teste são fictícios.</p>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.part{font-size:14px;font-weight:600;color:var(--pinkt)}
+.qgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.ficha{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ficha span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.ficha span i{font-style:normal;color:var(--mut);margin-right:6px}
+.chat{background:var(--chat);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.chat .who{font-size:13px;color:var(--mut);margin-bottom:4px}
+.bub{max-width:88%;padding:9px 13px;border-radius:12px;font-size:15px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bub.c{background:var(--cli);align-self:flex-start;border-top-left-radius:4px}
+.sit{font-size:15px;line-height:1.5}
+.mine{font-size:14px;background:var(--me);border-radius:10px;padding:8px 12px}
+.mine b{display:block;font-size:12px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.ask{font-weight:600;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;min-height:44px;display:block;width:100%}
+.opt:not([disabled]):hover{border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt .ex{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.opt .sc{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px;color:#fff}
+.opt.p3{border-color:var(--ok)}.p3 .sc{background:var(--ok)}
+.p2 .sc,.p1 .sc{background:var(--mid)}.p0 .sc{background:var(--bad)}
+.opt.pick{border-width:3px}
+.opt.pick.p0,.opt.pick.p1{border-color:var(--bad)}.opt.pick.p2{border-color:var(--mid)}
+.youpick{font-size:12px;font-weight:700;margin-left:6px}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-left:5px solid var(--pink);font-size:15px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.save{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<section id="vQ" hidden>
+<div class="qhead"><span class="part" id="qPart"></span><span class="mut" id="qNum"></span></div>
+<h2 id="qTitle"></h2>
+<div class="qgrid">
+<div><div class="ficha" id="qFicha"></div><div class="chat" id="qChat"></div></div>
+<div><p class="ask" id="qAsk"></p><div class="opts" id="qOpts"></div><div id="qVer"></div>
+<div class="nav"><button class="btn sec" id="back">Voltar</button><button class="btn" id="next" disabled>Próxima</button></div>
+<p class="save" id="saveMsg"></p></div>
+</div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:20px}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Space Grotesk";font-size:clamp(56px,10vw,96px);line-height:1;font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.box h3{margin-bottom:8px}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;background:var(--pink)}
+.row b{text-align:right;font-weight:600}
+ol.guide{margin:8px 0 0;padding-left:22px}ol.guide li{margin:6px 0}
+.trap{border-left:5px solid var(--pink)}
+</style>
+<section id="vEnd" hidden>
+<span class="part">Seu resultado</span>
+<h2 id="eTitle" style="margin-top:6px"></h2>
+<div class="res">
+<div>
+<div class="box"><div class="big" id="ePct"></div><p class="mut" id="eSub" style="margin:8px 0 0"></p>
+<div class="rows" id="eParts"></div></div>
+<div class="box trap" style="margin-top:16px" id="eTrap"></div>
+</div>
+<div>
+<div class="box"><h3>Guia de bolso do farming</h3>
+<ol class="guide">
+<li><b>Chegue antes do cliente.</b> Queda de bookings, sumiço e fim da permanência são sinais. Não espere a reclamação.</li>
+<li><b>Priorize pela tabela e ajuste pelo feeling.</b> Tempo de casa e bookings definem o ponto de partida. Cliente insatisfeito sobe, cliente satisfeito com outro tipo de resultado pode descer.</li>
+<li><b>Olhe o Risk Score antes da campanha.</b> Se o perfil tem risco (agenda, convênio, preço), o primeiro trabalho é no perfil. Se o Risk Score está em 0 e a campanha não roda, peça à Metrico um diagnóstico, não um ajuste de parâmetro.</li>
+<li><b>Leve números que o médico entende.</b> Pacientes, retorno em reais e próximos passos. Não impressões e CTR.</li>
+<li><b>Expansão só para quem está bem.</b> Mais investimento em perfil com problema leva pacientes para um perfil que não converte.</li>
+</ol>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="send">Enviar resultado</button><button class="btn sec" id="review">Revisar minhas respostas</button><button class="btn sec" id="copy">Copiar meu resultado</button></div>
+<p class="save" id="endSave"></p>
+</div>
+</div>
+</section>
+
+</div></main>
+
+<script>
+{
+/* ---------- Configuração ---------- */
+const ENVIO_URL="https://script.google.com/macros/s/AKfycbx7wSqJUcn4fZ-UiD1W5LivOeCiMJ-DUY6J9EyqvlHnMl-ktumD4DF6iW4DEejZfxMk/exec";
+const TESTE="farming";
+
+/* ---------- Conteúdo ---------- */
+const TAGS={
+ reativo:["Reativo","Você espera o cliente falar. No farming, silêncio não é satisfação: quando o cliente reclama, muitas vezes já decidiu sair. Aja nos sinais."],
+ prioriza:["Prioriza errado","Você segue só a tabela ou só o feeling. A tabela de prioridade é o ponto de partida, e o que o cliente demonstra ajusta para cima ou para baixo."],
+ semdado:["Conversa sem dado","Você vai para a conversa sem os números do cliente, ou com números que ele não entende. Leve bookings, Risk Score e retorno em reais."],
+ terceiriza:["Terceiriza para a Metrico","Você pede ajuste de campanha antes de olhar o perfil. Primeiro o Risk Score. Para a Metrico vão os casos com perfil sem risco, pedindo diagnóstico, não ajuste de parâmetro."],
+ empurra:["Empurra venda","Você oferece mais investimento na hora errada. Expansão é para cliente com bom resultado e um objetivo claro."],
+ generico:["Genérico","Sua mensagem serviria para qualquer cliente. Use o nome do problema, o número e um próximo passo com data."],
+ promessa:["Promete resultado","Você promete o que não pode garantir. Troque promessa por meta, prazo e acompanhamento."],
+ defensivo:["Defende em vez de ouvir","Você explica o processo ou culpa o cliente. Primeiro reconheça, depois proponha."],
+ pressao:["Pressiona o cliente","O dado está certo, mas o tom vira pressão. Mostre o número e ofereça um caminho fácil."]
+};
+
+const K=[
+ {t:"Entre os 342 clientes com menos de 6 user bookings em acompanhamento em dezembro, qual é o problema de perfil mais comum?",o:[
+  ["Baixa disponibilidade de agenda",1,"Certo. São 268 de 342 clientes, ou 78%. E piorou durante o mês: eram 248 no começo de dezembro. Muitas vezes o primeiro passo é abrir horários, não mexer na campanha."],
+  ["Não aceita convênio",0,"É o segundo maior problema, com 205 clientes (60%). O primeiro é a agenda, com 268."],
+  ["Preço acima da média da especialidade na cidade",0,"É um problema grande, com 192 clientes (56%). Mas o mais comum é a agenda, com 268."],
+  ["Poucas opiniões no perfil",0,"Não. A média é de 281 opiniões por cliente. O problema mais comum é a agenda."]]},
+ {t:"Desses 342 clientes, quantos estão com o perfil sem risco (agenda, convênio e preço ok)?",o:[
+  ["11, cerca de 3%",1,"Certo. Em 97% dos casos existe algo no perfil para ajustar antes de pensar na campanha. Esses 11 são os casos certos para pedir um diagnóstico à Metrico."],
+  ["Cerca de 50",0,"Não. São só 11."],["Cerca de 150",0,"Não. São só 11. Quase todo cliente com poucos bookings tem algum ponto de perfil para ajustar."],["Cerca de 300",0,"É o contrário: cerca de 330 têm algum risco no perfil. Só 11 estão sem risco."]]},
+ {t:"No Risk Score, o que significa nota 0?",o:[
+  ["O cliente não tem risco de cancelar",0,"Não. O Risk Score mede o perfil, não a vontade do cliente. Um cliente com nota 0 e poucos bookings pode cancelar por falta de resultado."],
+  ["O perfil está sem risco: agenda, convênio e preço ok",1,"Certo. A nota vai de 0 a 4, e menor é melhor. Com nota 0 e campanha sem resultado, o problema provavelmente não está no perfil. É hora de pedir um diagnóstico à Metrico."],
+  ["A campanha está funcionando bem",0,"Não. O Risk Score olha o perfil. A campanha pode estar ruim mesmo com nota 0, e é justamente esse o caso para a Metrico."],
+  ["É o risco mais alto da escala",0,"Não. A escala vai de 0 a 4, e menor é melhor."]]},
+ {t:"De janeiro a outubro, qual a diferença na taxa de pedidos de cancelamento entre clientes com mais e com menos de 6 user bookings?",o:[
+  ["Nenhuma. A taxa é a mesma.",0,"Não. Quem tem 6 ou mais UB pede bem menos."],
+  ["Com 6+ UB, 4,3% pedem por mês. Com menos de 6 UB, 6,7%.",1,"Certo. Quem tem menos de 6 UB pede cerca de 50% mais. Por isso levar o cliente a 6 UB é a meta principal do farming."],
+  ["Com 6+ UB pedem mais, porque pagam mais.",0,"Não. É o contrário: quem tem 6+ UB pede menos."],
+  ["Com menos de 6 UB, quase todos pedem.",0,"Não. São 6,7% por mês. É mais, mas não quase todos."]]}
+];
+
+/* parte: 1 handover, 2 carteira, 3 risco, 4 reunião, 5 expansão */
+const S=[
+ {p:1,n:"Dr. Gustavo, ortopedista",f:[["Tempo de casa","60 dias, chegando do onboarding"],["Onboarding scoring","C"],["User bookings","2 por mês"],["Risk Score","2 de 4: agenda baixa e preço acima da média"]],
+  sit:"Nota da passagem: \"Na welcome call disse que esperava a agenda cheia em 30 dias. Reclamou que no primeiro mês só recebeu relatório.\"",
+  e:[{q:"Você recebe o Dr. Gustavo na sua carteira. Qual é o primeiro passo?",o:[
+   ["Esperar a primeira reunião no calendário normal da carteira.",1,"reativo","Ele chega com nota C, expectativa alta e uma reclamação. Esperar o calendário normal deixa o primeiro contato tarde demais."],
+   ["Mandar a mensagem padrão: \"Oi doutor, sou sua nova CS, qualquer coisa estou à disposição.\"",1,"generico","Apresentar-se é certo, mas a mensagem padrão não usa nada do que o onboarding já sabe."],
+   ["Ler a ficha e o histórico, perguntar ao onboarding o que foi prometido e o que ficou pendente, e fazer o primeiro contato em até 1 semana, já com um plano para os 2 pontos do Risk Score.",3,null,"Você chega sabendo da expectativa e da reclamação, e com um plano concreto. Os 2 pontos do Risk Score mostram que o trabalho começa no perfil."],
+   ["Pedir para a Metrico revisar a campanha, já que os bookings estão baixos.",0,"terceiriza","O Risk Score é 2: agenda e preço travam o agendamento. Mexer na campanha agora não resolve o problema principal."]]},
+   {c:"De novo outra pessoa? Já expliquei tudo para a moça do onboarding.",q:"O doutor responde ao seu primeiro contato. O que você diz?",o:[
+   ["É o processo, doutor. No dia 60 todo cliente passa para o time de acompanhamento.",1,"defensivo","Explica o processo para quem está reclamando do processo. Ele vai sentir que ninguém ouve."],
+   ["Desculpe, doutor! Pode me contar de novo como está?",0,"generico","Pede para ele repetir exatamente o que reclamou de ter que repetir."],
+   ["Sei sim, doutor, e não vou pedir para repetir: o senhor esperava agenda cheia mais rápido e sentiu falta de contato no primeiro mês. Olhei seu perfil e vi 2 pontos que travam o agendamento: poucos horários abertos e preço acima da média da sua cidade. Posso te mostrar em 15 minutos na quinta?",3,null,"Mostra que leu a passagem, nomeia o problema e propõe algo concreto com data. É o melhor jeito de começar a relação."],
+   ["Agora comigo vai ser diferente, doutor. Prometo que os resultados vão vir.",1,"promessa","Promessa vaga para um cliente que já está frustrado com expectativa."]]}]},
+
+ {p:1,n:"Dra. Sofia, pediatra",f:[["Tempo de casa","60 dias, chegando do onboarding"],["Onboarding scoring","A"],["User bookings","7 por mês"],["Risk Score","0"]],
+  sit:"Nota da passagem: \"Cliente muito satisfeita, respondeu tudo rápido no onboarding.\"",
+  e:[{q:"Que atenção a Dra. Sofia precisa agora?",o:[
+   ["Reunião toda semana, para garantir que continue assim.",0,"prioriza","Atenção demais para quem está bem tira tempo dos clientes P1 e P2, que precisam mais."],
+   ["Um contato curto de apresentação, comemorando o resultado, e acompanhamento conforme a prioridade dela (P3). E anotar o que ela valoriza, para usar perto do mês 6.",3,null,"Respeita a prioridade e já prepara o fim da permanência, a faixa com a pior retenção do ano (33%). Relação construída antes vale mais que argumento depois."],
+   ["Nenhum contato por enquanto. Ela está indo bem.",1,"reativo","No mês 6 acaba a permanência. Se o primeiro contato real for perto disso, você chega como desconhecida."],
+   ["Já oferecer Search para ela ter ainda mais pacientes.",1,"empurra","Com 2 meses, a campanha mal terminou de aprender. Oferecer mais agora parece venda, não acompanhamento."]]}]},
+
+ {p:2,n:"Quem vem primeiro?",f:[["Situação","Você tem 1 horário livre hoje"]],
+  sit:"4 clientes da sua carteira estão sem contato este mês:\n• Cliente A: 4 meses de casa, 3 UB\n• Cliente B: 10 meses de casa, 3 UB\n• Cliente C: 2 anos de casa, 2 UB\n• Cliente D: 5 meses de casa, 9 UB",
+  e:[{q:"Com quem você fala primeiro?",o:[
+   ["Cliente A: 4 meses, 3 UB",3,null,"Certo. É P1 na tabela (0 a 7 meses com até 5 UB). Cliente novo e com poucos bookings é o maior risco e o que mais responde a ajustes."],
+   ["Cliente B: 10 meses, 3 UB",2,"prioriza","É P2 (8 a 12 meses com até 4 UB). Importante, mas vem depois do P1."],
+   ["Cliente C: 2 anos, 2 UB",1,"prioriza","É P5 (mais de 12 meses com até 4 UB). Precisa de atenção, mas depois de P1 e P2."],
+   ["Cliente D: 5 meses, 9 UB",0,"prioriza","É P3 (0 a 7 meses com 6+ UB). Está indo bem. Atender ele primeiro é o caminho mais confortável, não o mais importante."]]}]},
+
+ {p:2,n:"Números iguais, clientes diferentes",f:[["Dr. Rafael","1 ano e 6 meses · 12 UB · P7"],["Dra. Ana","1 ano e 6 meses · 12 UB · P7"]],
+  sit:"Os dois estão com ótimos números. O Dr. Rafael respondeu seco nas últimas 2 mensagens e perguntou quando acaba o contrato. A Dra. Ana mandou um áudio agradecendo pelos pacientes.",
+  e:[{q:"O que você faz com a prioridade deles?",o:[
+   ["Mantenho os dois em P7, com pouco contato. Os números estão ótimos.",1,"reativo","A tabela é o ponto de partida. Uma pergunta sobre o fim do contrato é um sinal claro de risco."],
+   ["Subo o Dr. Rafael de prioridade e falo com ele esta semana. Números bons não garantem que o cliente está satisfeito.",3,null,"Certo. O feeling ajusta a tabela. Cliente com bons números e insatisfeito sobe de prioridade."],
+   ["Subo a Dra. Ana para oferecer GDN, já que está feliz. O Dr. Rafael fica como está.",0,"empurra","Inverte a prioridade: foca na venda e ignora o cliente em risco."],
+   ["Mando a mesma mensagem para os dois perguntando se está tudo bem.",1,"generico","Mensagem genérica para um cliente que já deu sinal de que quer sair."]]}]},
+
+ {p:2,n:"Dr. Henrique, cirurgião plástico",f:[["Tempo de casa","9 meses"],["User bookings","2 por mês · P2"],["Cirurgia","cerca de R$ 15 mil"]],
+  sit:"Na última reunião ele disse que fechou 3 cirurgias com pacientes que vieram do Google e que está muito satisfeito. A maioria dos pacientes dele liga, não agenda online.",
+  e:[{q:"O que você faz com a prioridade dele?",o:[
+   ["Mantenho P2 com reunião a cada 15 dias, porque a tabela manda.",1,"prioriza","A tabela é o ponto de partida, não a regra final. Para ele, o resultado aparece em ligações e cirurgias, não em user bookings."],
+   ["Peço para a Metrico aumentar os bookings dele.",1,"terceiriza","O cliente está satisfeito e o resultado dele vem por ligação. Não há problema para a Metrico resolver."],
+   ["Posso baixar a prioridade dele, com contato regular, e registro o motivo na carteira. Nas conversas, acompanho cliques para ligar e cirurgias fechadas, não só bookings.",3,null,"Certo. Cliente com poucos bookings mas satisfeito pode descer. E você passa a medir o resultado do jeito que importa para ele."],
+   ["Tiro ele do acompanhamento.",0,"reativo","Nenhum cliente sai do acompanhamento. Ele só pode receber menos contato."]]}]},
+
+ {p:3,n:"Dra. Larissa, dermatologista",f:[["Tempo de casa","9 meses"],["User bookings","8 → 5 → 3 (set, out, nov)"],["Último contato","há 45 dias"],["Risk Score","1: agenda baixa (0,5 h por dia)"]],
+  sit:"Ela nunca reclamou de nada.",
+  e:[{q:"O que você faz?",o:[
+   ["Nada por enquanto. Ela nunca reclamou, então deve estar satisfeita.",0,"reativo","Silêncio não é satisfação. Ela está na faixa de 7 a 12 meses, a de maior risco agora, com bookings caindo há 3 meses."],
+   ["Peço para a Metrico otimizar a campanha.",1,"terceiriza","O Risk Score já mostra o motivo provável: a agenda caiu para 0,5 hora por dia. Mexer na campanha não abre horário."],
+   ["Mando uma mensagem perguntando se está tudo bem.",1,"generico","A resposta quase sempre é \"tudo bem\", e você não aprende nada."],
+   ["Chamo ela para uma conversa curta, já mostrando a queda de 8 para 3 bookings e que a agenda aberta caiu para 0,5 hora por dia.",3,null,"Você chega com o dado e com a causa provável, antes de ela perceber a queda sozinha."]]},
+   {c:"Tá tudo bem sim, não precisa de reunião, estou sem tempo.",q:"Ela responde assim. E agora?",o:[
+   ["Ok, doutora, qualquer coisa estou à disposição.",0,"reativo","Daqui a 2 meses ela pede o cancelamento por \"falta de pacientes\"."],
+   ["Respeito o tempo dela e mando em 3 linhas: os bookings caíram de 8 para 3, a agenda aberta caiu para 0,5 hora por dia, e se ela abrir mais 2 horários por semana a tendência é voltar. Peço só um \"ok\" para eu ajustar com a secretária.",3,null,"Você tira a barreira da reunião, mostra causa e solução, e pede uma ação pequena."],
+   ["Insisto: \"Doutora, é importante, seus agendamentos caíram muito.\"",1,"pressao","O dado está certo, mas sem proposta vira pressão."],
+   ["Aproveito para oferecer Search, para aumentar os pacientes.",0,"empurra","Mais investimento para quem está caindo por falta de agenda leva pacientes para horários que não existem."]]}]},
+
+ {p:3,n:"Dr. Bruno, gastroenterologista",f:[["Tempo de casa","5 meses"],["User bookings","2 por mês"],["Risk Score","0: agenda 3 h por dia, aceita convênio, preço na média"],["Visitas ao perfil","−20% em 60 dias"]],
+  sit:"O perfil está todo certo, mas os pacientes não chegam.",
+  e:[{q:"Qual é o melhor próximo passo?",o:[
+   ["Pedir para a Metrico aumentar os lances e incluir novas palavras-chave.",1,"terceiriza","É ajuste de parâmetro. Boa parte disso o algoritmo do Google já faz sozinho. Peça um diagnóstico, não o ajuste."],
+   ["Pedir para o doutor abrir mais horários.",1,"generico","A agenda já está em 3 horas por dia. O problema não está no perfil."],
+   ["Encaminhar para a Metrico pedindo um diagnóstico: perfil sem risco, 2 UB e visitas caindo. O que pode estar travando e o que eles sugerem mudar? E avisar o doutor que estou analisando.",3,null,"Certo. Risk Score 0 com campanha sem resultado é exatamente o caso para a Metrico. Você leva o contexto e pede um diagnóstico."],
+   ["Esperar mais 1 mês, porque a campanha ainda está aprendendo.",0,"reativo","Com 5 meses, ele está chegando ao fim da permanência. Esperar mais é arriscado."]]}]},
+
+ {p:3,n:"Dr. Caio, neurologista",f:[["Tempo de casa","7 meses"],["User bookings","2 por mês"],["Risk Score","3: agenda baixa, sem convênio, preço R$ 150 acima da média"]],
+  e:[{c:"Os pacientes não estão chegando. Pede para a agência mexer na campanha.",q:"O que você responde?",o:[
+   ["Abro o pedido para a Metrico, como ele pediu.",1,"terceiriza","Com 3 pontos de risco no perfil, mexer na campanha não resolve. Ainda gasta um pedido à Metrico sem necessidade."],
+   ["Doutor, a campanha está ótima. O problema é o seu perfil.",1,"defensivo","A causa está certa, mas o jeito culpa o cliente."],
+   ["Entendo, doutor. Olhei e hoje 3 coisas no perfil travam o agendamento: poucos horários abertos, não aceita convênio e o preço está R$ 150 acima da média da sua especialidade na cidade. A campanha leva o paciente até o perfil, e ele desiste ali. Vamos resolver uma por vez, começando pela agenda?",3,null,"Mostra a causa com dados, sem culpar, e propõe um caminho em etapas. A agenda é o problema mais comum da base."],
+   ["Vou pedir uma otimização e em 15 dias melhora.",0,"promessa","Promete resultado e ainda ataca a causa errada."]]},
+   {c:"Não posso abrir mais horários. Minha agenda é essa.",q:"Ele não pode mexer na agenda. E agora?",o:[
+   ["Então não tem muito o que fazer, doutor.",0,"reativo","Ainda existem 2 pontos de risco no perfil para trabalhar."],
+   ["Entendo. Então vamos olhar os outros 2 pontos: o preço e o convênio. Algum dos dois o senhor topa revisar? E, dentro dos horários que já tem, deixo todos abertos para agendamento online.",3,null,"Respeita o limite dele e segue no que dá para mudar, sem desistir do plano."],
+   ["Então vou pedir para a agência ajustar a campanha.",1,"terceiriza","O perfil continua com risco 3. A campanha não resolve isso."],
+   ["Sem mais horários, o resultado não vai vir, doutor.",1,"pressao","Pode até ser verdade, mas soa como ameaça e fecha a conversa."]]}]},
+
+ {p:3,n:"Pedido para a Metrico",f:[["Cliente","Dr. Bruno (Risk Score 0)"],["Canal","#metrico-dp-mp-br"]],
+  sit:"Você decidiu pedir ajuda à Metrico para o Dr. Bruno.",
+  e:[{q:"Qual destes pedidos está melhor escrito?",o:[
+   ["\"123456 - cliente reclamando, podem otimizar?\"",1,"semdado","Tem o doctor ID, mas não tem contexto e pede um ajuste genérico."],
+   ["\"Doctor ID 123456 · aumentar lance em 20% e incluir a palavra-chave 'gastro perto de mim'.\"",1,"terceiriza","É ajuste de parâmetro, que o algoritmo já faz sozinho. A Metrico tem mais dados que você para decidir isso."],
+   ["\"Doctor ID 123456 · Perfil sem risco (Risk Score 0: agenda 3 h/dia, aceita convênio, preço na média) · 2 UB nos últimos 30 dias, visitas ao perfil −20% em 60 dias · Pedimos um diagnóstico: o que pode estar travando a campanha e o que vocês sugerem mudar?\"",3,null,"Começa pelo doctor ID, mostra que o perfil já foi checado e pede um diagnóstico. A Metrico consegue responder rápido e com foco."],
+   ["\"Oi pessoal, o Dr. Bruno está sem pacientes, conseguem ver?\"",0,"semdado","Sem doctor ID e sem contexto. A Metrico vai ter que perguntar tudo de novo."]]}]},
+
+ {p:4,n:"Dra. Camila, dermatologista",f:[["Tempo de casa","8 meses"],["User bookings","7 por mês"],["Investimento","R$ 1.800 por mês"],["Consulta","R$ 350"]],
+  sit:"Você vai fazer a reunião de acompanhamento com ela.",
+  e:[{q:"O que você leva para a reunião?",o:[
+   ["Impressões, cliques e CTR do relatório do Google.",1,"semdado","São números da campanha, não do consultório. A maioria dos médicos não sabe o que fazer com eles."],
+   ["O retorno em reais: 7 pacientes a R$ 350 dão R$ 2.450 no mês só na primeira consulta, contra R$ 1.800 de investimento. Mais a evolução dos bookings desde o início, 1 ponto de melhoria no perfil e o próximo passo.",3,null,"Fala a língua do médico: pacientes e dinheiro. E termina com um próximo passo, não só com um relatório."],
+   ["Nada específico. Pergunto como ela está e se tem alguma dúvida.",1,"generico","Reunião sem pauta vira conversa vaga. Ela sai sem saber se vale a pena continuar."],
+   ["A proposta de GDN, logo no começo da reunião.",0,"empurra","Abrir com venda tira a confiança. Se fizer sentido, a expansão vem no fim, depois dos resultados."]]}]},
+
+ {p:4,n:"Quanto investir?",f:[["Cliente","Dr. Paulo, otorrino, 1 ano"],["Investimento","R$ 1.200 por mês"]],
+  e:[{c:"Quanto eu deveria investir para ter um bom resultado?",q:"O que você responde?",o:[
+   ["Quanto mais o senhor investir, mais pacientes vai ter.",1,"promessa","Não é verdade em todos os casos e soa como venda."],
+   ["Depende, doutor. Cada caso é um caso.",1,"generico","Verdade, mas não ajuda. Ele perguntou porque quer um número."],
+   ["Vou te mostrar a IMV: ela calcula o investimento ideal para a sua especialidade na sua cidade, pela demanda e pelo custo do clique. Comparo com os R$ 1.200 de hoje e te digo se faz sentido mudar.",3,null,"Responde com uma ferramenta objetiva e compara com a situação atual dele."],
+   ["O plano mais alto é sempre o ideal.",0,"empurra","Empurra o valor mais caro sem olhar a realidade dele."]]}]},
+
+ {p:4,n:"Cliente satisfeito sem tempo",f:[["Cliente","Dra. Marta, cardiologista, 2 anos"],["User bookings","14 por mês · P7"]],
+  e:[{c:"Está tudo ótimo. Não precisa de reunião todo mês.",q:"O que você faz?",o:[
+   ["Paro o contato. Ela disse que está tudo ótimo.",1,"reativo","Ela pediu menos reunião, não nenhum contato. Sem contato nenhum, a relação esfria."],
+   ["Insisto que a reunião mensal faz parte do processo.",1,"pressao","Prende a cliente num processo que ela não quer. Ela vai se cansar."],
+   ["Concordo e combino algo mais leve: um resumo curto por escrito todo mês e uma conversa a cada 3 meses. E deixo claro que ela pode me chamar quando quiser.",3,null,"Respeita o pedido e mantém a relação. Combina com a prioridade dela (P7, pouco contato)."],
+   ["Concordo e aproveito para oferecer Search, já que está tudo ótimo.",0,"empurra","Ela pediu menos contato e recebeu uma proposta de venda."]]}]},
+
+ {p:5,n:"Dr. Marcos, oftalmologista",f:[["Tempo de casa","2 anos"],["User bookings","14 por mês"],["Risk Score","0"]],
+  sit:"Na reunião, ele comenta que a agenda está cheia, mas quase toda de convênio. Gostaria de mais pacientes particulares para cirurgia.",
+  e:[{q:"O que você faz?",o:[
+   ["Ofereço GDN e Search na hora, com o plano mais alto.",1,"empurra","Ele deu um bom motivo, mas você pulou a parte de entender o objetivo."],
+   ["Nada. A agenda já está cheia.",0,"reativo","Ele trouxe um objetivo claro. Ignorar é perder a chance de expandir e de deixar ele mais satisfeito."],
+   ["Pergunto quantas cirurgias particulares ele quer por mês e qual o valor médio. Se fizer sentido, proponho um teste de expansão focado em particulares, com meta e data para revisar.",3,null,"Expansão para quem está bem, com objetivo claro, meta e prazo. É o melhor momento para oferecer."],
+   ["Peço para a Metrico mudar a campanha para particulares.",1,"terceiriza","Pode ser parte da solução, mas antes você precisa entender o objetivo dele e combinar com ele."]]}]},
+
+ {p:5,n:"Dr. Felipe, cardiologista",f:[["Tempo de casa","8 meses"],["User bookings","3 por mês, caindo"],["Risk Score","2: agenda baixa e preço acima da média"]],
+  e:[{c:"Se eu colocar mais dinheiro, melhora?",q:"O que você responde?",o:[
+   ["Melhora sim, doutor. Vamos aumentar.",0,"empurra","Mais investimento vai levar mais pessoas para um perfil que não converte. O resultado não vem e ele cancela com raiva."],
+   ["Hoje, mais dinheiro não seria o melhor uso. A campanha já leva pessoas até o seu perfil, mas a agenda está com poucos horários e o preço está acima da média. Se a gente resolver isso primeiro, o investimento atual rende mais. Depois, se fizer sentido, falamos em aumentar.",3,null,"Honestidade gera confiança. Você resolve a causa antes de vender mais, e a expansão fica para quando ela fizer sentido."],
+   ["Vou pedir para a Metrico ver se compensa.",1,"terceiriza","A resposta já está no Risk Score. Não é uma pergunta para a Metrico."],
+   ["Com certeza vai melhorar, garanto.",0,"promessa","Promessa que você não pode cumprir, numa situação que não favorece."]]}]}
+];
+
+/* ---------- Passos ---------- */
+const PARTS={0:"Os números",1:"Handover (dia 60)",2:"Prioridade da carteira",3:"Sinais de risco e Risk Score",4:"Reunião de acompanhamento",5:"Expansão"};
+const Q=[];
+K.forEach((k,i)=>Q.push({id:"k"+i,part:0,k}));
+S.forEach((s,i)=>s.e.forEach((e,j)=>Q.push({id:"s"+i+"-"+j,part:s.p,s,si:i,ej:j,e})));
+const N=Q.length;
+
+const optsOf=q=>q.k?q.k.o.map(o=>({t:o[0],p:o[1],tag:null,e:o[2]})):q.e.o.map(o=>({t:o[0],p:o[1],tag:o[2],e:o[3]}));
+const maxOf=q=>q.k?1:3;
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function order(q){const n=optsOf(q).length,a=[...Array(n).keys()];let x=hash(q.id+"farm");for(let i=n-1;i>0;i--){x=Math.imul(x^(x>>>15),2246822507)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function score(a){let c=0,cm=0,k=0,km=0,n=0;const tags={};Q.forEach(q=>{const v=a[q.id];const o=optsOf(q);if(q.k)km++;else cm+=3;if(v==null)return;n++;const op=o[v];if(!op)return;if(q.k)k+=op.p;else{c+=op.p;if(op.p<3&&op.tag)tags[op.tag]=(tags[op.tag]||0)+(3-op.p)}});return{c,cm,k,km,n,tags}}
+
+/* ---------- Estado ---------- */
+let st={i:0,a:{},nome:"",sent:0};
+const LS="m360-teste-farming-v1";
+function persist(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+
+function render(){
+ persist();
+ const i=st.i;
+ $("prog").style.width=(Math.min(i,N+1)/(N+1)*100)+"%";
+ $("vIntro").hidden=i!==0;$("vQ").hidden=!(i>=1&&i<=N);$("vEnd").hidden=i!==N+1;
+ if(i===0){const n=Object.keys(st.a).length;$("resume").hidden=!(n>0&&n<N);$("go").textContent=n>0?"Ir para o início do teste":"Começar o teste";}
+ else if(i<=N)renderQ(Q[i-1]);else renderEnd();
+ window.scrollTo({top:0});
+}
+
+function renderQ(q){
+ const pos=Q.indexOf(q)+1;
+ $("qPart").textContent=PARTS[q.part];
+ $("qNum").textContent="Pergunta "+pos+" de "+N;
+ let chat="",ficha="",title,ask;
+ if(q.k){title=q.k.t;ask="Escolha uma resposta.";}
+ else{
+  const s=q.s;title=s.n;ask=q.e.q;
+  ficha=s.f.map(([l,v])=>`<span><i>${esc(l)}</i>${esc(v)}</span>`).join("");
+  if(s.sit)chat+=`<div class="sit">${esc(s.sit).replace(/\n/g,"<br>")}</div>`;
+  if(q.ej>0){const pq=Q.find(x=>x.id==="s"+q.si+"-"+(q.ej-1));const pv=st.a[pq.id];
+   if(pq.e.c)chat+=`<div class="bub c">${esc(pq.e.c)}</div>`;
+   if(pv!=null)chat+=`<div class="mine"><b>Sua escolha na etapa anterior</b>${esc(optsOf(pq)[pv].t)}</div>`;
+   chat+=`<div class="note">Etapa ${q.ej+1}</div>`;}
+  if(q.e.c)chat+=`<div class="bub c">${esc(q.e.c)}</div>`;
+ }
+ $("qTitle").textContent=title;$("qFicha").innerHTML=ficha;$("qFicha").hidden=!ficha;$("qChat").innerHTML=chat;$("qChat").hidden=!chat;$("qAsk").textContent=ask;
+ const o=optsOf(q),ans=st.a[q.id],done=ans!=null,mx=maxOf(q);
+ $("qOpts").innerHTML=order(q).map(ix=>{const op=o[ix];const cls=done?` p${q.k?(op.p?3:0):op.p}${ix===ans?" pick":""}`:"";
+  const sc=done?`<span class="sc">${q.k?(op.p?"Certa":"Errada"):(op.p===3?"Melhor resposta · 3 pontos":op.p+(op.p===1?" ponto":" pontos"))}</span>${ix===ans?'<span class="youpick">Sua escolha</span>':""}<br>`:"";
+  return `<button class="opt${cls}" data-ix="${ix}" ${done?"disabled":""}>${sc}${esc(op.t)}${done?`<span class="ex">${esc(op.e)}</span>`:""}</button>`}).join("");
+ if(done){const op=o[ans];const best=op.p===mx;
+  $("qVer").innerHTML=`<div class="verdict">${best?"<b>Boa!</b> Você escolheu a melhor resposta.":(q.k?"<b>Não foi dessa vez.</b> Veja a resposta certa em verde.":`<b>Você fez ${op.p} de 3 pontos.</b> A melhor resposta está em verde.`)}${!best&&op.tag?` Tipo de erro: <b>${esc(TAGS[op.tag][0])}</b>.`:""}</div>`;}
+ else $("qVer").innerHTML="";
+ $("next").disabled=!done;$("next").textContent=st.i===N?"Ver meu resultado":"Próxima";
+ $("saveMsg").textContent=saveTxt;
+}
+
+function renderEnd(){
+ const r=score(st.a);const pc=Math.round(r.c/r.cm*100);
+ $("ePct").textContent=pc+"%";
+ $("eTitle").textContent=pc>=85?"Farming de alto nível":pc>=65?"No caminho certo":"Vale treinar mais";
+ $("eSub").textContent=`${r.c} de ${r.cm} pontos nas situações. ${r.n} de ${N} perguntas respondidas.`;
+ const parts=[["Situações",r.c,r.cm],["Os números",r.k,r.km]];
+ $("eParts").innerHTML=parts.map(([l,v,m])=>`<div class="row"><span>${l}</span><span class="tr"><i style="width:${m?v/m*100:0}%"></i></span><b>${v}/${m}</b></div>`).join("");
+ const top=Object.entries(r.tags).sort((a,b)=>b[1]-a[1]);
+ $("eTrap").innerHTML=top.length?`<h3>Seu erro mais comum: ${esc(TAGS[top[0][0]][0])}</h3><p style="margin:0">${esc(TAGS[top[0][0]][1])}</p>`+(top[1]?`<p class="mut" style="margin:10px 0 0;font-size:14px">Em segundo lugar: ${esc(TAGS[top[1][0]][0])}.</p>`:""):`<h3>Nenhum padrão de erro</h3><p style="margin:0">Você escolheu a melhor resposta em todas as situações.</p>`;
+ $("endSave").textContent=saveTxt;
+}
+
+/* ---------- Envio ---------- */
+let saveTxt="";
+function setSave(t){saveTxt=t;const a=$("saveMsg"),b=$("endSave");if(a)a.textContent=t;if(b)b.textContent=t}
+function label(q){return q.k?"N"+(+q.id.slice(1)+1):"S"+(q.si+1)+"."+(q.ej+1)}
+function payload(){const r=score(st.a),top=Object.entries(r.tags).sort((a,b)=>b[1]-a[1]);const resp={};Q.forEach(q=>{const v=st.a[q.id];const o=optsOf(q);resp[label(q)]=v==null?"":(o[v].p+" pts"+(o[v].tag?" ("+TAGS[o[v].tag][0]+")":""))});
+ return {teste:TESTE,nome:st.nome||"",data:new Date().toLocaleString("pt-BR"),conversa_pct:Math.round(r.c/r.cm*100),conversa:r.c+"/"+r.cm,numeros:r.k+"/"+r.km,respondidas:r.n+"/"+N,erro_principal:top[0]?TAGS[top[0][0]][0]:"Nenhum",erro_2:top[1]?TAGS[top[1][0]][0]:"",respostas:resp}}
+async function send(){
+ if(!ENVIO_URL||ENVIO_URL.startsWith("__")){setSave("O envio automático não está configurado. Use \"Copiar meu resultado\" e mande para o Edgar.");return}
+ setSave("Enviando...");
+ try{await fetch(ENVIO_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())});st.sent=1;persist();setSave("Resultado enviado para o Edgar.")}
+ catch(e){setSave("Não consegui enviar. Use \"Copiar meu resultado\" e mande para o Edgar.")}
+}
+function resultText(){const p=payload();return `Teste de farming M360 · ${p.nome}\nSituações: ${p.conversa_pct}% (${p.conversa}) · Números: ${p.numeros}\nErro mais comum: ${p.erro_principal}\nRespostas: `+Object.entries(p.respostas).map(([k,v])=>k+"="+(v.split(" ")[0]||"-")).join(" ")}
+
+/* ---------- Eventos ---------- */
+$("nome").oninput=e=>{st.nome=e.target.value.trim();persist()};
+$("go").onclick=()=>{if(!st.nome){$("who").textContent="Escreva seu nome para começar.";$("nome").focus();return}st.i=1;render()};
+$("resume").onclick=()=>{if(!st.nome){$("who").textContent="Escreva seu nome para continuar.";$("nome").focus();return}const f=Q.findIndex(q=>st.a[q.id]==null);st.i=f<0?N+1:f+1;render()};
+$("qOpts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const q=Q[st.i-1];if(st.a[q.id]!=null)return;st.a[q.id]=+b.dataset.ix;render()};
+$("next").onclick=()=>{st.i=Math.min(N+1,st.i+1);render();if(st.i===N+1&&!st.sent)send()};
+$("back").onclick=()=>{st.i=Math.max(0,st.i-1);render()};
+$("review").onclick=()=>{st.i=1;render()};
+$("send").onclick=send;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(resultText());$("copy").textContent="Copiado"}catch(e){$("endSave").textContent=resultText()}};
+
+/* ---------- Início ---------- */
+let saved=null;try{saved=JSON.parse(localStorage.getItem(LS))}catch(e){}
+if(saved&&saved.a)st={i:Math.min(saved.i|0,N+1),a:saved.a,nome:saved.nome||"",sent:saved.sent||0};
+$("nome").value=st.nome||"";
+render();
+}
+</script>
+</body>
+</html>
