@@ -169,7 +169,7 @@ ol.guide{margin:8px 0 0;padding-left:22px}ol.guide li{margin:6px 0}
 <li><b>Chegue antes do cliente.</b> Queda de bookings, sumiço e fim da permanência são sinais. Não espere a reclamação.</li>
 <li><b>Priorize pela tabela e ajuste pelo feeling.</b> Tempo de casa e bookings definem o ponto de partida. Cliente insatisfeito sobe, cliente satisfeito com outro tipo de resultado pode descer.</li>
 <li><b>Olhe o Risk Score antes da campanha.</b> Se o perfil tem risco (agenda, convênio, preço), o primeiro trabalho é no perfil. Se o Risk Score está em 0 e a campanha não roda, peça à Metrico um diagnóstico, não um ajuste de parâmetro.</li>
-<li><b>Leve números que o médico entende.</b> Pacientes, retorno em reais e próximos passos. Não impressões e CTR.</li>
+<li><b>Problema grande vai para reunião.</b> WhatsApp serve para combinar, não para resolver. Leve números que o médico entende: pacientes, retorno em reais e próximo passo. Não impressões e CTR.</li>
 <li><b>Expansão só para quem está bem.</b> Mais investimento em perfil com problema leva pacientes para um perfil que não converte.</li>
 </ol>
 </div>
@@ -226,23 +226,23 @@ const S=[
  {p:1,n:"Dr. Gustavo, ortopedista",f:[["Tempo de casa","60 dias, chegando do onboarding"],["Onboarding scoring","C"],["User bookings","2 por mês"],["Risk Score","2 de 4: agenda baixa e preço acima da média"]],
   sit:"Nota da passagem: \"Na welcome call disse que esperava a agenda cheia em 30 dias. Reclamou que no primeiro mês só recebeu relatório.\"",
   e:[{q:"Você recebe o Dr. Gustavo na sua carteira. Qual é o primeiro passo?",o:[
-   ["Esperar a primeira reunião no calendário normal da carteira.",1,"reativo","Ele chega com nota C, expectativa alta e uma reclamação. Esperar o calendário normal deixa o primeiro contato tarde demais."],
-   ["Mandar a mensagem padrão: \"Oi doutor, sou sua nova CS, qualquer coisa estou à disposição.\"",1,"generico","Apresentar-se é certo, mas a mensagem padrão não usa nada do que o onboarding já sabe."],
-   ["Ler a ficha e o histórico, perguntar ao onboarding o que foi prometido e o que ficou pendente, e fazer o primeiro contato em até 1 semana, já com um plano para os 2 pontos do Risk Score.",3,null,"Você chega sabendo da expectativa e da reclamação, e com um plano concreto. Os 2 pontos do Risk Score mostram que o trabalho começa no perfil."],
-   ["Pedir para a Metrico revisar a campanha, já que os bookings estão baixos.",0,"terceiriza","O Risk Score é 2: agenda e preço travam o agendamento. Mexer na campanha agora não resolve o problema principal."]]},
+   ["Deixo o Dr. Gustavo seguir o calendário normal da carteira. Na primeira reunião prevista pela prioridade dele, faço a apresentação e entendo como está a campanha.",1,"reativo","Ele chega com nota C, expectativa alta e uma reclamação. Esperar o calendário normal deixa o primeiro contato tarde demais."],
+   ["Mando a mensagem de apresentação: \"Oi doutor, sou sua nova CS e vou te acompanhar a partir de agora. Qualquer dúvida ou necessidade, estou à disposição por aqui.\"",1,"generico","Apresentar-se é certo, mas a mensagem padrão não usa nada do que o onboarding já sabe e deixa a conversa no WhatsApp."],
+   ["Leio a ficha, pergunto ao onboarding o que foi prometido e marco uma reunião com ele ainda esta semana, já com um plano para os 2 pontos do Risk Score.",3,null,"Você chega sabendo da expectativa e da reclamação, e transforma o primeiro contato numa reunião com plano. Os 2 pontos do Risk Score mostram que o trabalho começa no perfil."],
+   ["Como os bookings estão baixos, abro um pedido no canal da Metrico para revisarem a campanha antes do meu primeiro contato, assim já chego com melhorias feitas.",0,"terceiriza","O Risk Score é 2: agenda e preço travam o agendamento. Mexer na campanha agora não resolve o problema principal."]]},
    {c:"De novo outra pessoa? Já expliquei tudo para a moça do onboarding.",q:"O doutor responde ao seu primeiro contato. O que você diz?",o:[
-   ["É o processo, doutor. No dia 60 todo cliente passa para o time de acompanhamento.",1,"defensivo","Explica o processo para quem está reclamando do processo. Ele vai sentir que ninguém ouve."],
-   ["Desculpe, doutor! Pode me contar de novo como está?",0,"generico","Pede para ele repetir exatamente o que reclamou de ter que repetir."],
-   ["Sei sim, doutor, e não vou pedir para repetir: o senhor esperava agenda cheia mais rápido e sentiu falta de contato no primeiro mês. Olhei seu perfil e vi 2 pontos que travam o agendamento: poucos horários abertos e preço acima da média da sua cidade. Posso te mostrar em 15 minutos na quinta?",3,null,"Mostra que leu a passagem, nomeia o problema e propõe algo concreto com data. É o melhor jeito de começar a relação."],
-   ["Agora comigo vai ser diferente, doutor. Prometo que os resultados vão vir.",1,"promessa","Promessa vaga para um cliente que já está frustrado com expectativa."]]}]},
+   ["Entendo, doutor, mas é o nosso processo: no dia 60 todo cliente passa do onboarding para o time de acompanhamento, que cuida da carteira a partir daí.",1,"defensivo","Explica o processo para quem está reclamando do processo. Ele vai sentir que ninguém ouve."],
+   ["Desculpe, doutor, imagino que seja chato. Pode me contar de novo como está a campanha e o que o senhor espera, para eu entender melhor e conseguir te ajudar?",0,"generico","Pede para ele repetir exatamente o que reclamou de ter que repetir."],
+   ["Não vou pedir para repetir, doutor: sei que o senhor esperava agenda cheia mais rápido. Vi 2 pontos no perfil que travam o agendamento. Te mostro em 15 minutos, quinta às 14h?",3,null,"Mostra que leu a passagem, nomeia o problema e propõe uma reunião curta com data. É o melhor jeito de começar a relação."],
+   ["Entendo, doutor, e peço desculpas. Agora comigo vai ser diferente: vou cuidar pessoalmente da sua campanha e prometo que os resultados vão começar a aparecer logo.",1,"promessa","Promessa vaga para um cliente que já está frustrado com expectativa."]]}]},
 
  {p:1,n:"Dra. Sofia, pediatra",f:[["Tempo de casa","60 dias, chegando do onboarding"],["Onboarding scoring","A"],["User bookings","7 por mês"],["Risk Score","0"]],
   sit:"Nota da passagem: \"Cliente muito satisfeita, respondeu tudo rápido no onboarding.\"",
   e:[{q:"Que atenção a Dra. Sofia precisa agora?",o:[
-   ["Reunião toda semana, para garantir que continue assim.",0,"prioriza","Atenção demais para quem está bem tira tempo dos clientes P1 e P2, que precisam mais."],
-   ["Um contato curto de apresentação, comemorando o resultado, e acompanhamento conforme a prioridade dela (P3). E anotar o que ela valoriza, para usar perto do mês 6.",3,null,"Respeita a prioridade e já prepara o fim da permanência, a faixa com a pior retenção do ano (33%). Relação construída antes vale mais que argumento depois."],
-   ["Nenhum contato por enquanto. Ela está indo bem.",1,"reativo","No mês 6 acaba a permanência. Se o primeiro contato real for perto disso, você chega como desconhecida."],
-   ["Já oferecer Search para ela ter ainda mais pacientes.",1,"empurra","Com 2 meses, a campanha mal terminou de aprender. Oferecer mais agora parece venda, não acompanhamento."]]}]},
+   ["Coloco ela com reunião toda semana, para acompanhar de perto e garantir que os resultados continuem assim. Cliente satisfeito também precisa de atenção para não esfriar.",0,"prioriza","Atenção demais para quem está bem tira tempo dos clientes P1 e P2, que precisam mais."],
+   ["Faço uma call curta de apresentação, comemorando os 7 bookings, e depois sigo o acompanhamento de P3. Anoto o que ela valoriza para usar quando chegar o mês 6.",3,null,"Respeita a prioridade e já prepara o fim da permanência, a faixa com a pior retenção do ano (33%). Relação construída antes vale mais que argumento depois."],
+   ["Nenhum contato por enquanto. Ela está com 7 bookings, Risk Score 0 e satisfeita, então o melhor é não atrapalhar e usar o tempo com os clientes que estão com problema.",1,"reativo","No mês 6 acaba a permanência. Se o primeiro contato real for perto disso, você chega como desconhecida."],
+   ["Aproveito que ela está satisfeita e com bons números para já oferecer Search. Ela tem perfil para ter ainda mais pacientes, e cliente feliz costuma aceitar bem.",1,"empurra","Com 2 meses, a campanha mal terminou de aprender. Oferecer mais agora parece venda, não acompanhamento."]]}]},
 
  {p:2,n:"Quem vem primeiro?",f:[["Situação","Você tem 1 horário livre hoje"]],
   sit:"4 clientes da sua carteira estão sem contato este mês:\n• Cliente A: 4 meses de casa, 3 UB\n• Cliente B: 10 meses de casa, 3 UB\n• Cliente C: 2 anos de casa, 2 UB\n• Cliente D: 5 meses de casa, 9 UB",
@@ -255,96 +255,96 @@ const S=[
  {p:2,n:"Números iguais, clientes diferentes",f:[["Dr. Rafael","1 ano e 6 meses · 12 UB · P7"],["Dra. Ana","1 ano e 6 meses · 12 UB · P7"]],
   sit:"Os dois estão com ótimos números. O Dr. Rafael respondeu seco nas últimas 2 mensagens e perguntou quando acaba o contrato. A Dra. Ana mandou um áudio agradecendo pelos pacientes.",
   e:[{q:"O que você faz com a prioridade deles?",o:[
-   ["Mantenho os dois em P7, com pouco contato. Os números estão ótimos.",1,"reativo","A tabela é o ponto de partida. Uma pergunta sobre o fim do contrato é um sinal claro de risco."],
-   ["Subo o Dr. Rafael de prioridade e falo com ele esta semana. Números bons não garantem que o cliente está satisfeito.",3,null,"Certo. O feeling ajusta a tabela. Cliente com bons números e insatisfeito sobe de prioridade."],
-   ["Subo a Dra. Ana para oferecer GDN, já que está feliz. O Dr. Rafael fica como está.",0,"empurra","Inverte a prioridade: foca na venda e ignora o cliente em risco."],
-   ["Mando a mesma mensagem para os dois perguntando se está tudo bem.",1,"generico","Mensagem genérica para um cliente que já deu sinal de que quer sair."]]}]},
+   ["Mantenho os dois em P7, com pouco contato. Os dois têm 12 bookings por mês, que é um ótimo resultado, e a tabela de prioridade é clara para esse caso.",1,"reativo","A tabela é o ponto de partida. Uma pergunta sobre o fim do contrato é um sinal claro de risco."],
+   ["Subo o Dr. Rafael de prioridade e marco uma reunião com ele esta semana, para entender o motivo. Números bons não garantem que o cliente está satisfeito.",3,null,"Certo. O feeling ajusta a tabela. Cliente com bons números e insatisfeito sobe de prioridade, e o assunto vai para reunião, não para mensagem."],
+   ["Subo a Dra. Ana de prioridade e marco uma reunião para oferecer GDN, já que ela está feliz e receptiva. O Dr. Rafael continua em P7, porque os números dele estão ótimos.",0,"empurra","Inverte a prioridade: marca reunião para vender e ignora o cliente em risco."],
+   ["Mando a mesma mensagem para os dois, perguntando se está tudo bem com a campanha e se precisam de alguma coisa. Assim ninguém fica sem contato este mês.",1,"generico","Mensagem genérica para um cliente que já deu sinal de que quer sair."]]}]},
 
  {p:2,n:"Dr. Henrique, cirurgião plástico",f:[["Tempo de casa","9 meses"],["User bookings","2 por mês · P2"],["Cirurgia","cerca de R$ 15 mil"]],
   sit:"Na última reunião ele disse que fechou 3 cirurgias com pacientes que vieram do Google e que está muito satisfeito. A maioria dos pacientes dele liga, não agenda online.",
   e:[{q:"O que você faz com a prioridade dele?",o:[
-   ["Mantenho P2 com reunião a cada 15 dias, porque a tabela manda.",1,"prioriza","A tabela é o ponto de partida, não a regra final. Para ele, o resultado aparece em ligações e cirurgias, não em user bookings."],
-   ["Peço para a Metrico aumentar os bookings dele.",1,"terceiriza","O cliente está satisfeito e o resultado dele vem por ligação. Não há problema para a Metrico resolver."],
-   ["Posso baixar a prioridade dele, com contato regular, e registro o motivo na carteira. Nas conversas, acompanho cliques para ligar e cirurgias fechadas, não só bookings.",3,null,"Certo. Cliente com poucos bookings mas satisfeito pode descer. E você passa a medir o resultado do jeito que importa para ele."],
-   ["Tiro ele do acompanhamento.",0,"reativo","Nenhum cliente sai do acompanhamento. Ele só pode receber menos contato."]]}]},
+   ["Mantenho P2 com reunião a cada 15 dias, como a tabela indica para 9 meses e menos de 5 bookings. Regra é regra, e assim ninguém da carteira fica descoberto.",1,"prioriza","A tabela é o ponto de partida, não a regra final. Para ele, o resultado aparece em ligações e cirurgias, não em user bookings."],
+   ["Abro um pedido para a Metrico aumentar os bookings online dele, porque 2 por mês está muito abaixo da meta de 6 user bookings que o time persegue.",1,"terceiriza","O cliente está satisfeito e o resultado dele vem por ligação. Não há problema para a Metrico resolver."],
+   ["Posso baixar a prioridade dele e registro o motivo na carteira. Nas reuniões, passo a acompanhar ligações e cirurgias fechadas, não só os bookings.",3,null,"Certo. Cliente com poucos bookings mas satisfeito pode descer. E você passa a medir o resultado do jeito que importa para ele."],
+   ["Tiro ele do acompanhamento ativo. Ele já disse que está satisfeito, fechou cirurgias e não precisa de mais contato, então não faz sentido gastar horários com ele.",0,"reativo","Nenhum cliente sai do acompanhamento. Ele só pode receber menos contato."]]}]},
 
  {p:3,n:"Dra. Larissa, dermatologista",f:[["Tempo de casa","9 meses"],["User bookings","8 → 5 → 3 (set, out, nov)"],["Último contato","há 45 dias"],["Risk Score","1: agenda baixa (0,5 h por dia)"]],
   sit:"Ela nunca reclamou de nada.",
   e:[{q:"O que você faz?",o:[
-   ["Nada por enquanto. Ela nunca reclamou, então deve estar satisfeita.",0,"reativo","Silêncio não é satisfação. Ela está na faixa de 7 a 12 meses, a de maior risco agora, com bookings caindo há 3 meses."],
-   ["Peço para a Metrico otimizar a campanha.",1,"terceiriza","O Risk Score já mostra o motivo provável: a agenda caiu para 0,5 hora por dia. Mexer na campanha não abre horário."],
-   ["Mando uma mensagem perguntando se está tudo bem.",1,"generico","A resposta quase sempre é \"tudo bem\", e você não aprende nada."],
-   ["Chamo ela para uma conversa curta, já mostrando a queda de 8 para 3 bookings e que a agenda aberta caiu para 0,5 hora por dia.",3,null,"Você chega com o dado e com a causa provável, antes de ela perceber a queda sozinha."]]},
+   ["Nada por enquanto. Ela nunca reclamou e não mandou nenhuma mensagem negativa, então deve estar satisfeita. Se algo mudar, ela mesma vai me procurar.",0,"reativo","Silêncio não é satisfação. Ela está na faixa de 7 a 12 meses, a de maior risco agora, com bookings caindo há 3 meses."],
+   ["Abro um pedido no canal da Metrico para otimizar a campanha dela, porque os bookings caíram de 8 para 3 em 3 meses e isso pode ser algo nos anúncios.",1,"terceiriza","O Risk Score já mostra o motivo provável: a agenda caiu para 0,5 hora por dia. Mexer na campanha não abre horário."],
+   ["Mando uma mensagem perguntando se está tudo bem com a campanha e com o consultório, e se ela precisa de alguma coisa da nossa parte neste fim de ano.",1,"generico","A resposta quase sempre é \"tudo bem\", e você não aprende nada."],
+   ["Marco uma reunião curta com ela, já mostrando a queda de 8 para 3 bookings e que a agenda aberta caiu para 0,5 hora por dia, que deve explicar a queda.",3,null,"Você chega com o dado e com a causa provável, antes de ela perceber a queda sozinha, e trata o assunto em reunião."]]},
    {c:"Tá tudo bem sim, não precisa de reunião, estou sem tempo.",q:"Ela responde assim. E agora?",o:[
-   ["Ok, doutora, qualquer coisa estou à disposição.",0,"reativo","Daqui a 2 meses ela pede o cancelamento por \"falta de pacientes\"."],
-   ["Respeito o tempo dela e mando em 3 linhas: os bookings caíram de 8 para 3, a agenda aberta caiu para 0,5 hora por dia, e se ela abrir mais 2 horários por semana a tendência é voltar. Peço só um \"ok\" para eu ajustar com a secretária.",3,null,"Você tira a barreira da reunião, mostra causa e solução, e pede uma ação pequena."],
-   ["Insisto: \"Doutora, é importante, seus agendamentos caíram muito.\"",1,"pressao","O dado está certo, mas sem proposta vira pressão."],
-   ["Aproveito para oferecer Search, para aumentar os pacientes.",0,"empurra","Mais investimento para quem está caindo por falta de agenda leva pacientes para horários que não existem."]]}]},
+   ["Ok, doutora, sem problema, entendo a correria do fim de ano. Qualquer coisa que precisar, estou à disposição por aqui, é só me chamar.",0,"reativo","Daqui a 2 meses ela pede o cancelamento por \"falta de pacientes\"."],
+   ["Peço só 10 minutos, no horário dela: \"Doutora, seus bookings caíram de 8 para 3 e já sei o motivo provável. Consegue amanhã às 12h ou às 19h?\"",3,null,"Respeita o tempo dela, mas não troca o problema por uma troca de mensagens. 10 minutos no horário que ela escolher, com o dado e a causa prontos, é difícil de recusar."],
+   ["Insisto: \"Doutora, é importante, seus agendamentos caíram muito nos últimos 3 meses e, se continuar assim, a campanha deixa de fazer sentido para a senhora.\"",1,"pressao","O dado está certo, mas sem proposta vira pressão."],
+   ["Explico tudo por WhatsApp mesmo: mando a queda, a causa e o passo a passo para abrir horários na agenda, e peço para ela fazer os ajustes quando tiver um tempo livre.",1,"generico","Ela não vai ler um passo a passo no meio da correria. Um problema desse tamanho pede 10 minutos de conversa, não uma mensagem longa."]]}]},
 
  {p:3,n:"Dr. Bruno, gastroenterologista",f:[["Tempo de casa","5 meses"],["User bookings","2 por mês"],["Risk Score","0: agenda 3 h por dia, aceita convênio, preço na média"],["Visitas ao perfil","−20% em 60 dias"]],
   sit:"O perfil está todo certo, mas os pacientes não chegam.",
   e:[{q:"Qual é o melhor próximo passo?",o:[
-   ["Pedir para a Metrico aumentar os lances e incluir novas palavras-chave.",1,"terceiriza","É ajuste de parâmetro. Boa parte disso o algoritmo do Google já faz sozinho. Peça um diagnóstico, não o ajuste."],
-   ["Pedir para o doutor abrir mais horários.",1,"generico","A agenda já está em 3 horas por dia. O problema não está no perfil."],
-   ["Encaminhar para a Metrico pedindo um diagnóstico: perfil sem risco, 2 UB e visitas caindo. O que pode estar travando e o que eles sugerem mudar? E avisar o doutor que estou analisando.",3,null,"Certo. Risk Score 0 com campanha sem resultado é exatamente o caso para a Metrico. Você leva o contexto e pede um diagnóstico."],
-   ["Esperar mais 1 mês, porque a campanha ainda está aprendendo.",0,"reativo","Com 5 meses, ele está chegando ao fim da permanência. Esperar mais é arriscado."]]}]},
+   ["Peço à Metrico para aumentar os lances em 20% e incluir novas palavras-chave da especialidade, porque o perfil está certo e o problema só pode estar na campanha.",1,"terceiriza","É ajuste de parâmetro. Boa parte disso o algoritmo do Google já faz sozinho. Peça um diagnóstico, não o ajuste."],
+   ["Marco uma reunião com o doutor para pedir que ele abra mais horários e revise o preço, porque mais disponibilidade e preço competitivo sempre ajudam a converter.",1,"generico","A agenda já está em 3 horas por dia e o preço está na média. O problema não está no perfil."],
+   ["Peço à Metrico um diagnóstico do que pode estar travando a campanha e marco uma reunião com o doutor para apresentar o que eles sugerirem.",3,null,"Certo. Risk Score 0 com campanha sem resultado é exatamente o caso para a Metrico. E o resultado do diagnóstico vira pauta de reunião com o cliente."],
+   ["Espero mais 1 mês antes de fazer qualquer coisa. A campanha ainda pode estar aprendendo, e mexer agora pode atrapalhar o algoritmo do Google.",0,"reativo","Com 5 meses, ele está chegando ao fim da permanência. Esperar mais é arriscado."]]}]},
 
  {p:3,n:"Dr. Caio, neurologista",f:[["Tempo de casa","7 meses"],["User bookings","2 por mês"],["Risk Score","3: agenda baixa, sem convênio, preço R$ 150 acima da média"]],
   e:[{c:"Os pacientes não estão chegando. Pede para a agência mexer na campanha.",q:"O que você responde?",o:[
-   ["Abro o pedido para a Metrico, como ele pediu.",1,"terceiriza","Com 3 pontos de risco no perfil, mexer na campanha não resolve. Ainda gasta um pedido à Metrico sem necessidade."],
-   ["Doutor, a campanha está ótima. O problema é o seu perfil.",1,"defensivo","A causa está certa, mas o jeito culpa o cliente."],
-   ["Entendo, doutor. Olhei e hoje 3 coisas no perfil travam o agendamento: poucos horários abertos, não aceita convênio e o preço está R$ 150 acima da média da sua especialidade na cidade. A campanha leva o paciente até o perfil, e ele desiste ali. Vamos resolver uma por vez, começando pela agenda?",3,null,"Mostra a causa com dados, sem culpar, e propõe um caminho em etapas. A agenda é o problema mais comum da base."],
-   ["Vou pedir uma otimização e em 15 dias melhora.",0,"promessa","Promete resultado e ainda ataca a causa errada."]]},
-   {c:"Não posso abrir mais horários. Minha agenda é essa.",q:"Ele não pode mexer na agenda. E agora?",o:[
-   ["Então não tem muito o que fazer, doutor.",0,"reativo","Ainda existem 2 pontos de risco no perfil para trabalhar."],
-   ["Entendo. Então vamos olhar os outros 2 pontos: o preço e o convênio. Algum dos dois o senhor topa revisar? E, dentro dos horários que já tem, deixo todos abertos para agendamento online.",3,null,"Respeita o limite dele e segue no que dá para mudar, sem desistir do plano."],
-   ["Então vou pedir para a agência ajustar a campanha.",1,"terceiriza","O perfil continua com risco 3. A campanha não resolve isso."],
-   ["Sem mais horários, o resultado não vai vir, doutor.",1,"pressao","Pode até ser verdade, mas soa como ameaça e fecha a conversa."]]}]},
+   ["Tudo bem, doutor, abro agora o pedido para a Metrico revisar a campanha, como o senhor pediu, e te aviso por aqui assim que eles me responderem.",1,"terceiriza","Com 3 pontos de risco no perfil, mexer na campanha não resolve. Ainda gasta um pedido à Metrico sem necessidade."],
+   ["Doutor, a campanha está ótima. O problema é o seu perfil: agenda fechada, sem convênio e preço alto. Enquanto isso não mudar, nenhuma agência vai resolver.",1,"defensivo","A causa está certa, mas o jeito culpa o cliente."],
+   ["Entendo, doutor. Vi 3 pontos no perfil que fazem o paciente desistir na hora de agendar: agenda, convênio e preço. Te mostro na tela em 20 minutos amanhã?",3,null,"Mostra a causa com dados, sem culpar, e leva para uma reunião onde dá para mostrar o perfil e decidir os ajustes juntos."],
+   ["Pode deixar, doutor. Vou pedir uma otimização completa da campanha para a agência e, em 15 dias, o senhor já vai ver os pacientes chegando.",0,"promessa","Promete resultado e ainda ataca a causa errada."]]},
+   {x:"Na reunião, vocês olham o perfil juntos.",c:"Não posso abrir mais horários. Minha agenda é essa.",q:"Ele não pode mexer na agenda. E agora?",o:[
+   ["Entendo, doutor. Se a agenda não pode mudar, então não tem muito o que fazer da nossa parte. Vamos acompanhar os números e ver como evolui.",0,"reativo","Ainda existem 2 pontos de risco no perfil para trabalhar."],
+   ["Ok, doutor, então vamos olhar o preço e o convênio. E, nos horários que o senhor já tem, deixo todos abertos para agendamento online.",3,null,"Respeita o limite dele e segue no que dá para mudar, sem desistir do plano."],
+   ["Tudo bem, doutor. Então vou pedir para a agência ajustar a campanha, para compensar a agenda com mais visibilidade e trazer pacientes para os horários que existem.",1,"terceiriza","O perfil continua com risco 3. A campanha não resolve isso."],
+   ["Doutor, sem mais horários abertos, o resultado não vai vir. A campanha traz o paciente até o perfil, mas se não tem horário, ele agenda com outro médico.",1,"pressao","Pode até ser verdade, mas soa como ameaça e fecha a conversa."]]}]},
 
  {p:3,n:"Pedido para a Metrico",f:[["Cliente","Dr. Bruno (Risk Score 0)"],["Canal","#metrico-dp-mp-br"]],
   sit:"Você decidiu pedir ajuda à Metrico para o Dr. Bruno.",
   e:[{q:"Qual destes pedidos está melhor escrito?",o:[
-   ["\"123456 - cliente reclamando, podem otimizar?\"",1,"semdado","Tem o doctor ID, mas não tem contexto e pede um ajuste genérico."],
-   ["\"Doctor ID 123456 · aumentar lance em 20% e incluir a palavra-chave 'gastro perto de mim'.\"",1,"terceiriza","É ajuste de parâmetro, que o algoritmo já faz sozinho. A Metrico tem mais dados que você para decidir isso."],
-   ["\"Doctor ID 123456 · Perfil sem risco (Risk Score 0: agenda 3 h/dia, aceita convênio, preço na média) · 2 UB nos últimos 30 dias, visitas ao perfil −20% em 60 dias · Pedimos um diagnóstico: o que pode estar travando a campanha e o que vocês sugerem mudar?\"",3,null,"Começa pelo doctor ID, mostra que o perfil já foi checado e pede um diagnóstico. A Metrico consegue responder rápido e com foco."],
-   ["\"Oi pessoal, o Dr. Bruno está sem pacientes, conseguem ver?\"",0,"semdado","Sem doctor ID e sem contexto. A Metrico vai ter que perguntar tudo de novo."]]}]},
+   ["\"Doctor ID 123456 · Cliente reclamando que não recebe pacientes e pensando em cancelar. Podem dar uma olhada geral e otimizar o que for possível, por favor?\"",1,"semdado","Tem o doctor ID, mas não mostra que o perfil foi checado e pede uma otimização genérica."],
+   ["\"Doctor ID 123456 · Aumentar o lance em 20%, incluir as palavras-chave gastro perto de mim e gastroenterologista particular, e pausar os anúncios de menor CTR.\"",1,"terceiriza","É ajuste de parâmetro, que o algoritmo já faz sozinho. A Metrico tem mais dados que você para decidir isso."],
+   ["\"Doctor ID 123456 · Risk Score 0 (agenda, convênio e preço ok) · 2 UB/mês, visitas −20% em 60 dias · Podem trazer um diagnóstico e o que sugerem mudar?\"",3,null,"Começa pelo doctor ID, mostra que o perfil já foi checado e pede um diagnóstico. A Metrico consegue responder rápido e com foco."],
+   ["\"Oi pessoal, tudo bem? O Dr. Bruno está sem pacientes chegando e o perfil dele parece estar certinho. Conseguem dar uma olhada no que está acontecendo?\"",0,"semdado","Sem doctor ID e sem dados. A Metrico vai ter que perguntar tudo de novo."]]}]},
 
  {p:4,n:"Dra. Camila, dermatologista",f:[["Tempo de casa","8 meses"],["User bookings","7 por mês"],["Investimento","R$ 1.800 por mês"],["Consulta","R$ 350"]],
   sit:"Você vai fazer a reunião de acompanhamento com ela.",
   e:[{q:"O que você leva para a reunião?",o:[
-   ["Impressões, cliques e CTR do relatório do Google.",1,"semdado","São números da campanha, não do consultório. A maioria dos médicos não sabe o que fazer com eles."],
-   ["O retorno em reais: 7 pacientes a R$ 350 dão R$ 2.450 no mês só na primeira consulta, contra R$ 1.800 de investimento. Mais a evolução dos bookings desde o início, 1 ponto de melhoria no perfil e o próximo passo.",3,null,"Fala a língua do médico: pacientes e dinheiro. E termina com um próximo passo, não só com um relatório."],
-   ["Nada específico. Pergunto como ela está e se tem alguma dúvida.",1,"generico","Reunião sem pauta vira conversa vaga. Ela sai sem saber se vale a pena continuar."],
-   ["A proposta de GDN, logo no começo da reunião.",0,"empurra","Abrir com venda tira a confiança. Se fizer sentido, a expansão vem no fim, depois dos resultados."]]}]},
+   ["Impressões, cliques, CTR e custo por clique do relatório do Google, comparando com o mês anterior, para mostrar que a campanha está bem otimizada.",1,"semdado","São números da campanha, não do consultório. A maioria dos médicos não sabe o que fazer com eles."],
+   ["O retorno: 7 pacientes a R$ 350 dão R$ 2.450, contra R$ 1.800 investidos. Mais a evolução dos bookings, 1 ponto de melhoria e o próximo passo.",3,null,"Fala a língua do médico: pacientes e dinheiro. E termina com um próximo passo, não só com um relatório."],
+   ["Nada específico. Prefiro deixar a reunião mais leve: pergunto como ela está, como anda o consultório e se tem alguma dúvida sobre a campanha.",1,"generico","Reunião sem pauta vira conversa vaga. Ela sai sem saber se vale a pena continuar."],
+   ["A proposta de GDN, logo no começo, porque ela tem bons números e é o momento certo de crescer. Depois, se sobrar tempo, mostro os resultados do mês.",0,"empurra","Abrir com venda tira a confiança. Se fizer sentido, a expansão vem no fim, depois dos resultados."]]}]},
 
  {p:4,n:"Quanto investir?",f:[["Cliente","Dr. Paulo, otorrino, 1 ano"],["Investimento","R$ 1.200 por mês"]],
   e:[{c:"Quanto eu deveria investir para ter um bom resultado?",q:"O que você responde?",o:[
-   ["Quanto mais o senhor investir, mais pacientes vai ter.",1,"promessa","Não é verdade em todos os casos e soa como venda."],
-   ["Depende, doutor. Cada caso é um caso.",1,"generico","Verdade, mas não ajuda. Ele perguntou porque quer um número."],
-   ["Vou te mostrar a IMV: ela calcula o investimento ideal para a sua especialidade na sua cidade, pela demanda e pelo custo do clique. Comparo com os R$ 1.200 de hoje e te digo se faz sentido mudar.",3,null,"Responde com uma ferramenta objetiva e compara com a situação atual dele."],
-   ["O plano mais alto é sempre o ideal.",0,"empurra","Empurra o valor mais caro sem olhar a realidade dele."]]}]},
+   ["Quanto mais o senhor investir, mais pacientes vai ter. O Google mostra o anúncio para mais gente, então aumentar o valor sempre traz mais agendamentos.",1,"promessa","Não é verdade em todos os casos e soa como venda."],
+   ["Depende muito, doutor. Cada especialidade e cada cidade são diferentes, então não existe um valor certo. O ideal é ir testando e ver como a campanha responde.",1,"generico","Verdade, mas não ajuda. Ele perguntou porque quer um número."],
+   ["Te mostro a IMV, que calcula o valor ideal para a sua especialidade na sua cidade, e comparo com os R$ 1.200 de hoje. Vemos juntos numa call de 15 minutos?",3,null,"Responde com uma ferramenta objetiva, compara com a situação atual e leva a decisão para uma conversa."],
+   ["O ideal é o plano mais alto, doutor. Com ele a campanha tem mais orçamento para aparecer em mais buscas e o senhor aproveita melhor o potencial da especialidade.",0,"empurra","Empurra o valor mais caro sem olhar a realidade dele."]]}]},
 
- {p:4,n:"Cliente satisfeito sem tempo",f:[["Cliente","Dra. Marta, cardiologista, 2 anos"],["User bookings","14 por mês · P7"]],
+ {p:4,n:"Cliente satisfeita sem tempo",f:[["Cliente","Dra. Marta, cardiologista, 2 anos"],["User bookings","14 por mês · P7"]],
   e:[{c:"Está tudo ótimo. Não precisa de reunião todo mês.",q:"O que você faz?",o:[
-   ["Paro o contato. Ela disse que está tudo ótimo.",1,"reativo","Ela pediu menos reunião, não nenhum contato. Sem contato nenhum, a relação esfria."],
-   ["Insisto que a reunião mensal faz parte do processo.",1,"pressao","Prende a cliente num processo que ela não quer. Ela vai se cansar."],
-   ["Concordo e combino algo mais leve: um resumo curto por escrito todo mês e uma conversa a cada 3 meses. E deixo claro que ela pode me chamar quando quiser.",3,null,"Respeita o pedido e mantém a relação. Combina com a prioridade dela (P7, pouco contato)."],
-   ["Concordo e aproveito para oferecer Search, já que está tudo ótimo.",0,"empurra","Ela pediu menos contato e recebeu uma proposta de venda."]]}]},
+   ["Paro o contato. Ela disse que está tudo ótimo e que não quer reunião, então o melhor é não incomodar e só voltar a falar se ela me procurar.",1,"reativo","Ela pediu menos reunião, não nenhum contato. Sem contato nenhum, a relação esfria."],
+   ["Explico que a reunião mensal faz parte do processo de acompanhamento e é importante para a campanha, e peço para manter pelo menos mais alguns meses.",1,"pressao","Prende a cliente num processo que ela não quer. Ela vai se cansar."],
+   ["Concordo e combino algo mais leve: um resumo curto por escrito todo mês e uma reunião a cada 3 meses. E deixo claro que ela pode me chamar quando quiser.",3,null,"Respeita o pedido e mantém a relação. Combina com a prioridade dela (P7, pouco contato). Sem problema a resolver, não precisa de reunião todo mês."],
+   ["Concordo em reduzir as reuniões e aproveito o bom momento para oferecer Search, já que os resultados estão ótimos e ela pode crescer ainda mais.",0,"empurra","Ela pediu menos contato e recebeu uma proposta de venda."]]}]},
 
  {p:5,n:"Dr. Marcos, oftalmologista",f:[["Tempo de casa","2 anos"],["User bookings","14 por mês"],["Risk Score","0"]],
-  sit:"Na reunião, ele comenta que a agenda está cheia, mas quase toda de convênio. Gostaria de mais pacientes particulares para cirurgia.",
+  sit:"Ele comenta por WhatsApp que a agenda está cheia, mas quase toda de convênio. Gostaria de mais pacientes particulares para cirurgia.",
   e:[{q:"O que você faz?",o:[
-   ["Ofereço GDN e Search na hora, com o plano mais alto.",1,"empurra","Ele deu um bom motivo, mas você pulou a parte de entender o objetivo."],
-   ["Nada. A agenda já está cheia.",0,"reativo","Ele trouxe um objetivo claro. Ignorar é perder a chance de expandir e de deixar ele mais satisfeito."],
-   ["Pergunto quantas cirurgias particulares ele quer por mês e qual o valor médio. Se fizer sentido, proponho um teste de expansão focado em particulares, com meta e data para revisar.",3,null,"Expansão para quem está bem, com objetivo claro, meta e prazo. É o melhor momento para oferecer."],
-   ["Peço para a Metrico mudar a campanha para particulares.",1,"terceiriza","Pode ser parte da solução, mas antes você precisa entender o objetivo dele e combinar com ele."]]}]},
+   ["Ofereço GDN e Search na hora, com o plano mais alto. Ele mesmo disse que quer mais particulares, então é o momento certo de aumentar o investimento.",1,"empurra","Ele deu um bom motivo, mas você pulou a parte de entender o objetivo."],
+   ["Nada por enquanto. A agenda dele já está cheia, então mais pacientes agora não caberiam, e ele não pediu nada de forma direta para mim.",0,"reativo","Ele trouxe um objetivo claro. Ignorar é perder a chance de expandir e de deixar ele mais satisfeito."],
+   ["Marco uma reunião para entender quantas cirurgias particulares ele quer e o valor médio. Se fizer sentido, proponho um teste com meta e prazo.",3,null,"Expansão para quem está bem, com objetivo claro, meta e prazo, e discutida em reunião. É o melhor momento para oferecer."],
+   ["Peço para a Metrico mudar o foco da campanha para pacientes particulares, com anúncios de cirurgia, e aviso o doutor quando estiver tudo pronto.",1,"terceiriza","Pode ser parte da solução, mas antes você precisa entender o objetivo dele e combinar com ele."]]}]},
 
  {p:5,n:"Dr. Felipe, cardiologista",f:[["Tempo de casa","8 meses"],["User bookings","3 por mês, caindo"],["Risk Score","2: agenda baixa e preço acima da média"]],
   e:[{c:"Se eu colocar mais dinheiro, melhora?",q:"O que você responde?",o:[
-   ["Melhora sim, doutor. Vamos aumentar.",0,"empurra","Mais investimento vai levar mais pessoas para um perfil que não converte. O resultado não vem e ele cancela com raiva."],
-   ["Hoje, mais dinheiro não seria o melhor uso. A campanha já leva pessoas até o seu perfil, mas a agenda está com poucos horários e o preço está acima da média. Se a gente resolver isso primeiro, o investimento atual rende mais. Depois, se fizer sentido, falamos em aumentar.",3,null,"Honestidade gera confiança. Você resolve a causa antes de vender mais, e a expansão fica para quando ela fizer sentido."],
-   ["Vou pedir para a Metrico ver se compensa.",1,"terceiriza","A resposta já está no Risk Score. Não é uma pergunta para a Metrico."],
-   ["Com certeza vai melhorar, garanto.",0,"promessa","Promessa que você não pode cumprir, numa situação que não favorece."]]}]}
+   ["Melhora sim, doutor. Com mais investimento a campanha aparece para mais gente e os pacientes voltam a chegar. Te mando a proposta com o novo valor ainda hoje.",0,"empurra","Mais investimento vai levar mais pessoas para um perfil que não converte. O resultado não vem e ele cancela com raiva."],
+   ["Hoje não seria o melhor uso. Agenda baixa e preço acima da média travam o agendamento. Resolvemos isso numa reunião de 20 minutos e depois falamos em aumentar.",3,null,"Honestidade gera confiança. Você resolve a causa antes de vender mais, e leva a solução para uma reunião."],
+   ["Boa pergunta, doutor. Vou pedir para a Metrico fazer uma simulação de quanto o resultado melhoraria com mais investimento e te passo os números por aqui.",1,"terceiriza","A resposta já está no Risk Score. Não é uma pergunta para a Metrico."],
+   ["Com certeza melhora, doutor, garanto. Vamos marcar uma call amanhã para eu te apresentar o novo plano e já deixar o aumento programado para janeiro.",0,"promessa","Marca reunião, mas para vender um aumento que não vai resolver o problema. Promessa que você não pode cumprir."]]}]}
 ];
 
 /* ---------- Passos ---------- */
